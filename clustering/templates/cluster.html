@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cluster Plot</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      h2 {
+        color: #333;
+      }
+      .plot {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 30px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      .cluster-title {
+        margin-top: 40px;
+        color: #444;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Visualisasi Hasil Clustering</h2>
+
+    <!-- Plot hasil cluster -->
+    <div class="plot">
+      <img src="data:image/png;base64,{{ img_base64 }}" alt="Cluster Plot" />
+    </div>
+
+    <!-- Tabel siswa per cluster -->
+    {% for cluster, siswa in cluster_data.items %}
+    <h3 class="cluster-title">Cluster {{ cluster }}</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID Siswa</th>
+          <th>Nama</th>
+          <th>Rata Linear</th>
+          <th>Rata Increment</th>
+          <th>Rata Exponential</th>
+          <th>Jumlah Jawab</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in siswa %}
+        <tr>
+          <td>{{ row.id_siswa }}</td>
+          <td>{{ row.nama }}</td>
+          <td>{{ row.rata_linear }}</td>
+          <td>{{ row.rata_increment }}</td>
+          <td>{{ row.rata_exponential }}</td>
+          <td>{{ row.jml_jawab }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+  </body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluasi Clustering</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container mt-4">
+      <h1 class="text-center mb-4">📊 Evaluasi Clustering Methods</h1>
+
+      <!-- Summary Statistics -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">📈 Summary</h5>
+              <div class="row">
+                <div class="col-md-3">
+                  <strong>Total Students:</strong> {{
+                  summary_stats.total_students }}
+                </div>
+                <div class="col-md-3">
+                  <strong>Features:</strong> {{ summary_stats.total_features }}
+                </div>
+                <div class="col-md-3">
+                  <strong>K Clusters:</strong> {{ summary_stats.k_clusters }}
+                </div>
+                <div class="col-md-3">
+                  <strong>Best Method:</strong>
+                  <span class="badge bg-success"
+                    >{{ summary_stats.best_method }}</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Internal Evaluation Metrics -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <h3>🔍 Internal Evaluation Metrics</h3>
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Silhouette Score</th>
+                  <th>Calinski-Harabasz</th>
+                  <th>Davies-Bouldin</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for method, metrics in evaluation_results.items %}
+                  {% if method != 'comparisons' %}
+                    <tr>
+                      <td><strong>{{ method }}</strong></td>
+                      <td>
+                        <span class="badge bg-{% if metrics.silhouette > 0.5 %}success{% elif metrics.silhouette > 0.3 %}warning{% else %}danger{% endif %}">
+                          {{ metrics.silhouette }}
+                        </span>
+                      </td>
+                      <td>{{ metrics.calinski_harabasz }}</td>
+                      <td>{{ metrics.davies_bouldin }}</td>
+                      <td>
+                        {% if metrics.silhouette > 0.5 %}
+                          <span class="text-success">Excellent clustering</span>
+                        {% elif metrics.silhouette > 0.3 %}
+                          <span class="text-warning">Good clustering</span>
+                        {% else %}
+                          <span class="text-danger">Weak clustering</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endif %}
+                {% endfor %}
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Method Comparisons -->
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <h3>🔄 Method Comparisons</h3>
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Comparison</th>
+                  <th>Adjusted Rand Index</th>
+                  <th>Normalized Mutual Info</th>
+                  <th>Similarity</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for comp in evaluation_results.comparisons %}
+                <tr>
+                  <td>{{ comp.method1 }} vs {{ comp.method2 }}</td>
+                  <td>{{ comp.ari }}</td>
+                  <td>{{ comp.nmi }}</td>
+                  <td>
+                    {% if comp.ari > 0.9 %}
+                    <span class="badge bg-success">Identical</span>
+                    {% elif comp.ari > 0.7 %}
+                    <span class="badge bg-info">Very Similar</span>
+                    {% elif comp.ari > 0.3 %}
+                    <span class="badge bg-warning">Somewhat Similar</span>
+                    {% else %}
+                    <span class="badge bg-danger">Different</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cluster Profiles -->
+{% for method, scores in evaluation_results.items %}
+  {% if method != 'comparisons' %}
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <h3>👥 {{ method }} - Cluster Profiles</h3>
+        <div class="row">
+          {% for profile in scores.cluster_profiles %}
+          <div class="col-md-4 mb-3">
+            <div class="card border-{{ profile.warna }}">
+              <div class="card-header bg-{{ profile.warna }} text-dark">
+                <h5>Cluster {{ profile.cluster_id }}</h5>
+                <span class="badge bg-light text-dark">{{ profile.size }} siswa</span>
+              </div>
+              <div class="card-body">
+                <p><strong>{{ profile.karakteristik }}</strong></p>
+                <ul class="list-unstyled">
+                  <li>📈 Linear: {{ profile.rata_linear }}</li>
+                  <li>📊 Increment: {{ profile.rata_increment }}</li>
+                  <li>📉 Exponential: {{ profile.rata_exponential }}</li>
+                  <li>✍️ Jawaban: {{ profile.jml_jawab }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}
+
+
+      <!-- Navigation -->
+      <div class="row mt-4">
+        <div class="col-md-12 text-center">
+          <a href="/synthetic_compare?k={{ k }}" class="btn btn-primary"
+            >🔙 Back to Comparison</a
+          >
+          <a href="/synthetic_optimal_k" class="btn btn-info"
+            >📊 Find Optimal K</a
+          >
+          <a href="/" class="btn btn-info"> 🏠 Back to Home </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
