@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ method_name }} - Detail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .back-btn:hover {
+            background: #5568d3;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 968px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .metric-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .metric-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .metric-explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .metric-explanation h3 {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .metric-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .metric-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .metric-item h4 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .metric-item p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .metric-item .value {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .cluster-stats {
+            margin-top: 20px;
+        }
+        .cluster-stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .cluster-stat-item h3 {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+        .stat-label {
+            color: #666;
+        }
+        .stat-value {
+            font-weight: bold;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            position: sticky;
+            top: 0;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .controls form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .controls label {
+            font-weight: 600;
+            color: #333;
+        }
+        .controls input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            width: 80px;
+        }
+        .controls button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .controls button:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 {{ method_name }} - Detailed Analysis</h1>
+            <p style="color: #666; margin-top: 10px;">
+                Total Data Points: <strong>{{ total_data }}</strong> | 
+                Number of Clusters: <strong>{{ k }}</strong>
+            </p>
+            <a href="{% url 'dashboard' %}?k={{ k }}" class="back-btn">← Back to Dashboard</a>
+        </header>
+
+        <div class="controls">
+            <form method="GET" action="">
+                <label for="k">Change K:</label>
+                <input type="number" id="k" name="k" value="{{ k }}" min="2" max="10">
+                <button type="submit">Update</button>
+            </form>
+        </div>
+
+        <div class="content">
+            <!-- Visualization Card -->
+            <div class="card">
+                <h2>🎨 Cluster Visualization</h2>
+                <img src="data:image/png;base64,{{ img_base64 }}" alt="{{ method_name }} Visualization">
+            </div>
+
+            <!-- Metrics Card -->
+            <div class="card">
+                <h2>📈 Performance Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-label">Silhouette Score</div>
+                        <div class="metric-value">{{ metrics.silhouette }}</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Davies-Bouldin</div>
+                        <div class="metric-value">{{ metrics.davies_bouldin }}</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Dunn Index</div>
+                        <div class="metric-value">{{ metrics.dunn }}</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Calinski-Harabasz</div>
+                        <div class="metric-value">{{ metrics.calinski }}</div>
+                    </div>
+                    {% if metrics.inertia %}
+                    <div class="metric-box" style="grid-column: 1 / -1;">
+                        <div class="metric-label">Inertia (Within-Cluster Sum of Squares)</div>
+                        <div class="metric-value">{{ metrics.inertia }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Metrics Explanation -->
+                <div class="metric-explanation">
+                    <h3>📖 Understanding the Metrics</h3>
+                    
+                    <div class="metric-item">
+                        <h4>Silhouette Score <span class="value">{{ metrics.silhouette }}</span></h4>
+                        <p>
+                            Measures how similar a point is to its own cluster compared to other clusters. 
+                            Range: [-1, 1]. Higher is better. Values near 1 indicate well-separated clusters.
+                        </p>
+                    </div>
+                    
+                    <div class="metric-item">
+                        <h4>Davies-Bouldin Index <span class="value">{{ metrics.davies_bouldin }}</span></h4>
+                        <p>
+                            Measures average similarity between each cluster and its most similar cluster. 
+                            Lower is better. Values closer to 0 indicate better cluster separation.
+                        </p>
+                    </div>
+                    
+                    <div class="metric-item">
+                        <h4>Dunn Index <span class="value">{{ metrics.dunn }}</span></h4>
+                        <p>
+                            Ratio of minimum inter-cluster distance to maximum intra-cluster distance. 
+                            Higher is better. Indicates well-separated and compact clusters.
+                        </p>
+                    </div>
+                    
+                    <div class="metric-item">
+                        <h4>Calinski-Harabasz Index <span class="value">{{ metrics.calinski }}</span></h4>
+                        <p>
+                            Ratio of between-cluster dispersion to within-cluster dispersion. 
+                            Higher is better. Measures cluster density and separation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cluster Statistics -->
+                <div class="cluster-stats">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Cluster Statistics</h3>
+                    {% for stat in cluster_stats %}
+                    <div class="cluster-stat-item">
+                        <h3>Cluster {{ stat.cluster_id }} ({{ stat.count }} samples)</h3>
+                        <div class="stat-row">
+                            <span class="stat-label">Avg Linear:</span>
+                            <span class="stat-value">{{ stat.avg_linear }}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Avg Increment:</span>
+                            <span class="stat-value">{{ stat.avg_increment }}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Avg Exponential:</span>
+                            <span class="stat-value">{{ stat.avg_exponential }}</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Avg Jawab:</span>
+                            <span class="stat-value">{{ stat.avg_jawab }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Data Table Card -->
+            <div class="card full-width">
+                <h2>📋 Detailed Data Table (First 100 rows)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Siswa</th>
+                                <th>Nama</th>
+                                <th>Linear</th>
+                                <th>Increment</th>
+                                <th>Exponential</th>
+                                <th>Jml Jawab</th>
+                                <th>Cluster</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in table_data %}
+                            <tr>
+                                <td>{{ row.id_siswa }}</td>
+                                <td>{{ row.nama }}</td>
+                                <td>{{ row.rata_linear|floatformat:2 }}</td>
+                                <td>{{ row.rata_increment|floatformat:2 }}</td>
+                                <td>{{ row.rata_exponential|floatformat:2 }}</td>
+                                <td>{{ row.jml_jawab }}</td>
+                                <td><strong style="color: #667eea;">Cluster {{ row.cluster }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'dashboard' %}?k={{ k }}" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Django Framework
+Django>=4.2,<5.0
+
+# Machine Learning & Data Science
+scikit-learn>=1.3.0
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.11.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Optional: untuk deployment
+gunicorn>=21.0.0
+python-decouple>=3.8
