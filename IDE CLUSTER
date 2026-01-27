@@ -1,0 +1,133 @@
+Oke Mas, sekarang aku **paham betul** maksud akhirnya.
+
+Mas mau supaya sistem punya **3 tipe cluster berbeda**, dengan **tujuan yang berbeda**, dan semuanya pakai data dari CSV yang sekarang.
+
+Aku rangkum dulu biar jelas:
+
+---
+
+# 🎯 **TUJUAN MAS SEBENARNYA**
+
+Ada **3 jenis cluster** yang Mas butuhkan:
+
+IDE BARU CLUSTER (CLUSTER PER PENGUASAAN SOAL SEPERTI JURNAL UMUM, PENYESUAIAN, PENUTUP)
+
+## **1️⃣ Cluster Performa Siswa (global)**
+
+→ **1 siswa = 1 data**
+→ diambil dari **gabungan seluruh tugas** yang dikerjakan siswa itu
+→ tujuannya: **mengelompokkan siswa menjadi: Tinggi / Sedang / Rendah**
+
+**Ini cluster yang sudah dikerjakan sistem Mas sekarang.**
+
+---
+
+## **2️⃣ Cluster Per Siswa, Tapi Dengan Struktur “1 siswa punya N tugas secara lengkap”**
+
+→ artinya setiap siswa **harus punya semua kode_tugas yang sama**
+→ sehingga analisis performanya benar-benar **apple-to-apple**
+→ baru kita bisa tentukan:
+
+* siapa yang konsisten
+* siapa yang lemah di tipe tugas tertentu
+* siapa yang naik turun performanya
+
+**Ini juga bisa dibuat.
+TAPI CSV Mas harus benar-benar lengkap → 1 siswa harus mengerjakan seluruh kode tugas.**
+
+Kalau ada yang bolong, hasil cluster bisa kabur.
+
+---
+
+## **3️⃣ Cluster Tingkat Kesulitan Soal (level soal)**
+
+Nah, ini tujuan penting dari Mas:
+
+> “Menentukan bobot tingkat kesulitan soal.”
+
+Untuk ini, kita BUKAN cluster siswa…
+tetapi cluster **kode_tugas**.
+
+Bagaimana caranya?
+
+✔ Kumpulkan semua hasil siswa untuk **1 kode tugas**
+✔ Hitung statistik penyelesaian tugas tersebut:
+
+* rata-rata nilai
+* rata-rata waktu pengerjaan
+* rata-rata benar
+* rata-rata frekuensi
+* standar deviasi performa (opsional, bagus!)
+* tingkat kegagalan
+* sebaran nilai
+
+✔ Lalu **1 baris = 1 kode_tugas**
+
+Contoh tabel cluster-nya:
+
+| kode_tugas | mean_linear | mean_exponential | mean_time | mean_benar | mean_frek | difficulty           |
+| ---------- | ----------- | ---------------- | --------- | ---------- | --------- | -------------------- |
+| T01        | 85          | 90               | 2400      | 25         | 10        | (cluster 0 – mudah)  |
+| T02        | 70          | 65               | 3000      | 13         | 15        | (cluster 1 – sedang) |
+| T03        | 40          | 35               | 3200      | 8          | 19        | (cluster 2 – sulit)  |
+
+→ Dari sini barulah kita bisa menentukan **bobot kesulitan soal**, misalnya:
+
+* Cluster 0 = Mudah
+* Cluster 1 = Sedang
+* Cluster 2 = Sulit
+
+**Dan ini sangat valid.
+Inilah cara resmi menentukan difficulty di adaptive learning.**
+
+---
+
+# 🟩 **Jadi: Apakah data Mas bisa dipakai untuk ketiga jenis cluster itu?**
+
+### ✔ 1. **Cluster performa siswa (global)** → **YA**, sudah bisa dan sudah jalan
+
+Karena sekarang sudah pakai agregat.
+
+---
+
+### ✔ 2. **Cluster per siswa dengan syarat semua tugas sama** → **BISA**, tapi:
+
+Mas harus pastikan **1 siswa mengerjakan semua kode_tugas**.
+
+Kalau ada siswa yang tugasnya kurang (miss), clustering ini jadi tidak valid.
+
+---
+
+### ✔ 3. **Cluster untuk menentukan tingkat kesulitan soal** → **SANGAT BISA**
+
+Caranya:
+
+* ubah orientasi data:
+  **1 baris = 1 kode_tugas**
+* clustering berdasarkan rata-rata performa siswa di tugas itu
+
+Ini bisa langsung dibuat dengan CSV yang Mas punya.
+
+---
+
+# 🔥 Kesimpulan Terjelas
+
+| Jenis Cluster                  | Data Bentuk                          | Tujuan                     | Status                              |
+| ------------------------------ | ------------------------------------ | -------------------------- | ----------------------------------- |
+| **Performa Siswa (global)**    | 1 siswa = 1 row (agregat)            | Tinggi / sedang / rendah   | ✔ Sudah jalan                       |
+| **Per Siswa (harus complete)** | 1 siswa harus punya semua kode_tugas | Analisis konsistensi siswa | ✔ Bisa dibuat kalau datanya lengkap |
+| **Kesulitan Soal (per tugas)** | 1 kode_tugas = 1 row                 | Menentukan bobot kesulitan | ✔ Bisa dibuat langsung              |
+
+---
+
+# 🔧 Kalau Mas mau, aku bisa:
+
+✔ Buatkan **3 mode cluster** di sistem Django (dropdown)
+✔ Buatkan fungsi agregasi untuk **per kode tugas**
+✔ Buatkan tampilan grafik kesulitan soal
+✔ Buatkan rekomendasi tingkat kesulitan otomatis dari cluster
+✔ Buatkan penjelasan LLM khusus untuk mode “kesulitan soal”
+
+Tinggal bilang:
+
+**“Iya, buatkan 3 mode cluster sekalian.”**

@@ -1,343 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clustering Dashboard</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      header {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+      }
+      h1 {
+        color: #667eea;
+        margin-bottom: 10px;
+      }
+      .header-info {
+        color: #666;
+        font-size: 14px;
+      }
+      .controls {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .controls form {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .controls label {
+        font-weight: 600;
+        color: #333;
+      }
+      .controls input {
+        padding: 10px 15px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        width: 80px;
+      }
+      .controls button {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+      .controls button:hover {
+        background: #5568d3;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+      }
+      .card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+      /* BEST METHOD BADGE */
+      .card.best {
+        border: 3px solid #ff4757;
+        box-shadow: 0 10px 40px rgba(255, 71, 87, 0.4);
+      }
+      .best-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 12px;
+        box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+        z-index: 10;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+        50% {
+          transform: scale(1.05);
         }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        header {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 30px;
-        }
-        h1 {
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        .header-info {
-            color: #666;
-            font-size: 14px;
-        }
-        .controls {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .controls form {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .controls label {
-            font-weight: 600;
-            color: #333;
-        }
-        .controls input {
-            padding: 10px 15px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-            width: 80px;
-        }
-        .controls button {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 10px 25px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-        .controls button:hover {
-            background: #5568d3;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 30px;
-            margin-top: 20px;
-        }
-        .card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        }
-        /* BEST METHOD BADGE */
-        .card.best {
-            border: 3px solid #ff4757;
-            box-shadow: 0 10px 40px rgba(255, 71, 87, 0.4);
-        }
-        .best-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 12px;
-            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
-            z-index: 10;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
-        }
-        .card-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-        }
-        .card-header h2 {
-            margin-bottom: 5px;
-            font-size: 20px;
-        }
-        .card-header p {
-            font-size: 13px;
-            opacity: 0.9;
-        }
-        .card-body {
-            padding: 20px;
-        }
-        .card-image {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-        .metrics {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        .metric {
-            background: #f8f9fa;
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .metric-label {
-            font-size: 11px;
-            color: #666;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-        .metric-value {
-            font-size: 18px;
-            font-weight: bold;
-            color: #667eea;
-        }
-        .metrics-extended {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
-            margin-bottom: 15px;
-            font-size: 13px;
-        }
-        .metric-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 12px;
-            background: #f8f9fa;
-            border-radius: 6px;
-        }
-        .metric-row .label {
-            color: #666;
-            font-weight: 500;
-        }
-        .metric-row .value {
-            color: #333;
-            font-weight: bold;
-        }
-        .composite-score {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-            margin-bottom: 15px;
-        }
-        .composite-score .label {
-            font-size: 12px;
-            opacity: 0.9;
-            margin-bottom: 5px;
-        }
-        .composite-score .value {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        .btn-detail {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            background: #667eea;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-        .btn-detail:hover {
-            background: #5568d3;
-        }
-        .nav-links {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            padding: 12px 24px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 8px;
-            transition: background 0.3s;
-            font-weight: 600;
-        }
-        .nav-links a:hover {
-            background: rgba(255,255,255,0.3);
-        }
-        .info-box {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .info-box h3 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-        .info-box p {
-            color: #666;
-            font-size: 13px;
-            line-height: 1.6;
-        }
+      }
+      .card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+      }
+      .card-header h2 {
+        margin-bottom: 5px;
+        font-size: 20px;
+      }
+      .card-header p {
+        font-size: 13px;
+        opacity: 0.9;
+      }
+      .card-body {
+        padding: 20px;
+      }
+      .card-image {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      .metric {
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+      }
+      .metric-label {
+        font-size: 11px;
+        color: #666;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+      }
+      .metric-value {
+        font-size: 18px;
+        font-weight: bold;
+        color: #667eea;
+      }
+      .metrics-extended {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 15px;
+        font-size: 13px;
+      }
+      .metric-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 12px;
+        background: #f8f9fa;
+        border-radius: 6px;
+      }
+      .metric-row .label {
+        color: #666;
+        font-weight: 500;
+      }
+      .metric-row .value {
+        color: #333;
+        font-weight: bold;
+      }
+      .composite-score {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 15px;
+      }
+      .composite-score .label {
+        font-size: 12px;
+        opacity: 0.9;
+        margin-bottom: 5px;
+      }
+      .composite-score .value {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .btn-detail {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background: #667eea;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+      .btn-detail:hover {
+        background: #5568d3;
+      }
+      .nav-links {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        padding: 12px 24px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        transition: background 0.3s;
+        font-weight: 600;
+      }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+      .info-box {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .info-box h3 {
+        color: #667eea;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+      .info-box p {
+        color: #666;
+        font-size: 13px;
+        line-height: 1.6;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div class="container">
-        <header>
-            <h1>🎯 Clustering Analysis Dashboard</h1>
-            <p class="header-info">Compare different clustering methods: KMeans, KMeans++, and MiniBatchKMeans</p>
-            <p class="header-info">Total Data Points: <strong>{{ total_data }}</strong> | Current K: <strong>{{ k }}</strong></p>
-        </header>
+      <header>
+        <h1>🎯 Clustering Analysis Dashboard</h1>
+        <p class="header-info">
+          Compare different clustering methods: KMeans, kmeans_plusplus, and
+          MiniBatchKMeans
+        </p>
+        <p class="header-info">
+          Total Data Points: <strong>{{ total_data }}</strong> | Current K:
+          <strong>{{ k }}</strong>
+        </p>
+      </header>
 
-        <div class="info-box">
-            <h3>📊 How We Determine the Best Method</h3>
-            <p>
-                The <strong>Best Method</strong> is determined using a composite score that combines three key metrics:
-                <strong>Silhouette Score</strong> (cluster separation), 
-                <strong>Davies-Bouldin Index</strong> (cluster compactness), and 
-                <strong>Dunn Index</strong> (inter vs intra-cluster distance). 
-                Each metric is normalized to [0,1] range, and the method with the highest average score wins.
-            </p>
-        </div>
+      <div class="info-box">
+        <h3>📊 How We Determine the Best Method</h3>
+        <p>
+          The <strong>Best Method</strong> is determined using a composite score
+          that combines three key metrics:
+          <strong>Silhouette Score</strong> (cluster separation),
+          <strong>Davies-Bouldin Index</strong> (cluster compactness), and
+          <strong>Dunn Index</strong> (inter vs intra-cluster distance). Each
+          metric is normalized to [0,1] range, and the method with the highest
+          average score wins.
+        </p>
+      </div>
 
-        <div class="controls">
-            <form method="GET" action="">
-                <label for="k">Number of Clusters (K):</label>
-                <input type="number" id="k" name="k" value="{{ k }}" min="2" max="10">
-                <button type="submit">Update Clusters</button>
-            </form>
-        </div>
+      <div class="controls">
+        <form method="GET" action="">
+          <label for="k">Number of Clusters (K):</label>
+          <input
+            type="number"
+            id="k"
+            name="k"
+            value="{{ k }}"
+            min="2"
+            max="10"
+          />
+          <button type="submit">Update Clusters</button>
+        </form>
+      </div>
 
-        <div class="grid">
-            {% for method_key, data in results.items %}
-            <div class="card {% if data.is_best %}best{% endif %}">
-                {% if data.is_best %}
-                <div class="best-badge">⭐ Best Method</div>
-                {% endif %}
-                
-                <div class="card-header">
-                    <h2>{{ data.name }}</h2>
-                    <p>{{ data.description }}</p>
-                </div>
-                
-                <div class="card-body">
-                    <img src="data:image/png;base64,{{ data.image }}" alt="{{ data.name }}" class="card-image">
-                    
-                    <div class="composite-score">
-                        <div class="label">Composite Score</div>
-                        <div class="value">{{ data.composite_score }}</div>
-                    </div>
+      <div class="grid">
+        {% for method_key, data in results.items %}
+        <div class="card {% if data.is_best %}best{% endif %}">
+          {% if data.is_best %}
+          <div class="best-badge">⭐ Best Method</div>
+          {% endif %}
 
-                    <div class="metrics">
-                        <div class="metric">
-                            <div class="metric-label">Silhouette</div>
-                            <div class="metric-value">{{ data.silhouette }}</div>
-                        </div>
-                        <div class="metric">
-                            <div class="metric-label">Clusters</div>
-                            <div class="metric-value">{{ data.n_clusters }}</div>
-                        </div>
-                    </div>
+          <div class="card-header">
+            <h2>{{ data.name }}</h2>
+            <p>{{ data.description }}</p>
+          </div>
 
-                    <div class="metrics-extended">
-                        <div class="metric-row">
-                            <span class="label">Davies-Bouldin:</span>
-                            <span class="value">{{ data.davies_bouldin }}</span>
-                        </div>
-                        <div class="metric-row">
-                            <span class="label">Dunn Index:</span>
-                            <span class="value">{{ data.dunn }}</span>
-                        </div>
-                    </div>
+          <div class="card-body">
+            <img
+              src="data:image/png;base64,{{ data.image }}"
+              alt="{{ data.name }}"
+              class="card-image"
+            />
 
-                    <a href="{% url 'detail_method' method_key %}?k={{ k }}" class="btn-detail">
-                        View Detailed Analysis →
-                    </a>
-                </div>
+            <div class="composite-score">
+              <div class="label">Composite Score</div>
+              <div class="value">{{ data.composite_score }}</div>
             </div>
-            {% endfor %}
-        </div>
 
-        <div class="nav-links">
-            <a href="{% url 'optimal_k' %}">📊 Optimal K Analysis</a>
-            <a href="{% url 'evaluation' %}?k={{ k }}">📈 Evaluation Metrics</a>
-            <a href="{% url 'compare' %}?k={{ k }}">🔍 Visual Comparison</a>
+            <div class="metrics">
+              <div class="metric">
+                <div class="metric-label">Silhouette</div>
+                <div class="metric-value">{{ data.silhouette }}</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Clusters</div>
+                <div class="metric-value">{{ data.n_clusters }}</div>
+              </div>
+            </div>
+
+            <div class="metrics-extended">
+              <div class="metric-row">
+                <span class="label">Davies-Bouldin:</span>
+                <span class="value">{{ data.davies_bouldin }}</span>
+              </div>
+              <div class="metric-row">
+                <span class="label">Dunn Index:</span>
+                <span class="value">{{ data.dunn }}</span>
+              </div>
+            </div>
+
+            <a
+              href="{% url 'detail_method' method_key %}?k={{ k }}"
+              class="btn-detail"
+            >
+              View Detailed Analysis →
+            </a>
+          </div>
         </div>
+        {% endfor %}
+      </div>
+
+      <div class="nav-links">
+        <a href="{% url 'optimal_k' %}">📊 Optimal K Analysis</a>
+        <a href="{% url 'evaluation' %}?k={{ k }}">📈 Evaluation Metrics</a>
+        <a href="{% url 'compare' %}?k={{ k }}">🔍 Visual Comparison</a>
+      </div>
     </div>
-</body>
+  </body>
 </html>

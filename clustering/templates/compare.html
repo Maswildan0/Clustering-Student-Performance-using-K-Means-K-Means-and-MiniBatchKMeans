@@ -46,7 +46,7 @@
     </style>
   </head>
   <body>
-    <h1>Perbandingan KMeans vs KMeans++ vs MiniBatchKMeans</h1>
+    <h1>Perbandingan KMeans vs kmeans_plusplus vs MiniBatchKMeans</h1>
     <p class="legend-note">
       Tiap gambar menampilkan proyeksi PCA (2D). Warna berbeda = label cluster
       (0/1/2). Label hanyalah ID, bukan peringkat kualitas.
@@ -62,8 +62,11 @@
       </div>
 
       <div class="card">
-        <h3>2) KMeans++ (init = k-means++)</h3>
-        <img src="data:image/png;base64,{{ img_kmeans_pp }}" alt="KMeans++" />
+        <h3>2) kmeans_plusplus (init = k-means++)</h3>
+        <img
+          src="data:image/png;base64,{{ img_kmeans_pp }}"
+          alt="kmeans_plusplus"
+        />
       </div>
 
       <div class="card">

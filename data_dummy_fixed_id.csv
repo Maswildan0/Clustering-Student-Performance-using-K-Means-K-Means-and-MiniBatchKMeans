@@ -1,0 +1,101 @@
+id_siswa,nama,kode_tugas,nilai_linear,nilai_incremental,nilai_exponential,waktu_pengerjaan,frekuensi_jawab,jawab_benar,label_konsep
+1423,Yudi,TGS06,79,72,58,2874,8,30,Neraca Saldo
+1987,Nanda,TGS08,52,44,87,2889,10,19,Laporan Keuangan
+1653,Alya,TGS02,76,91,70,3652,10,24,Bukti Transaksi
+1449,Xena,TGS02,90,84,65,3492,6,23,Bukti Transaksi
+1255,Tio,TGS02,73,59,62,4298,3,22,Bukti Transaksi
+1464,Lutfi,TGS07,45,49,41,3512,9,18,Penyesuaian (AJP)
+1064,Gita,TGS03,93,56,50,1917,1,20,Klasifikasi Akun
+1359,Putri,TGS03,86,72,88,4325,9,29,Klasifikasi Akun
+1464,Lutfi,TGS05,92,87,63,3445,9,27,Buku Besar
+1018,Vina,TGS04,75,64,65,2233,4,30,Jurnal Umum
+1449,Xena,TGS07,45,44,82,3702,7,19,Penyesuaian (AJP)
+1255,Tio,TGS07,67,86,84,4155,6,17,Penyesuaian (AJP)
+1772,Salsa,TGS03,57,79,43,3987,3,21,Klasifikasi Akun
+1449,Xena,TGS06,58,88,44,1914,7,20,Neraca Saldo
+1743,Umar,TGS02,96,63,62,3360,2,18,Bukti Transaksi
+1355,Bima,TGS03,55,90,47,4260,8,24,Klasifikasi Akun
+1743,Umar,TGS01,44,70,47,2465,9,26,Persamaan Dasar Akuntansi
+1355,Bima,TGS07,86,74,46,2903,8,26,Penyesuaian (AJP)
+1423,Yudi,TGS05,72,76,95,2403,10,22,Buku Besar
+1018,Vina,TGS08,42,47,88,3973,6,24,Laporan Keuangan
+1772,Salsa,TGS01,54,49,43,3535,4,22,Persamaan Dasar Akuntansi
+1138,Kayla,TGS06,92,68,100,2475,7,28,Neraca Saldo
+1355,Bima,TGS07,47,75,94,2279,6,17,Penyesuaian (AJP)
+1743,Umar,TGS04,84,56,87,3464,7,18,Jurnal Umum
+1481,Eka,TGS08,41,50,99,1974,5,20,Laporan Keuangan
+1791,Qori,TGS01,78,74,42,4500,5,30,Persamaan Dasar Akuntansi
+1778,Wildan,TGS03,56,67,66,2290,10,25,Klasifikasi Akun
+1653,Alya,TGS08,89,51,96,3772,5,20,Laporan Keuangan
+1423,Yudi,TGS06,60,71,96,4462,10,18,Neraca Saldo
+1255,Tio,TGS03,81,75,59,3138,7,18,Klasifikasi Akun
+1778,Joko,TGS05,95,79,89,3047,8,15,Buku Besar
+1778,Joko,TGS04,90,98,65,4080,4,27,Jurnal Umum
+1500,Rafi,TGS01,79,66,81,2316,9,23,Persamaan Dasar Akuntansi
+1902,Oki,TGS02,41,72,84,4160,2,26,Bukti Transaksi
+1064,Gita,TGS05,80,78,48,2310,2,19,Buku Besar
+1778,Joko,TGS08,96,46,44,2621,4,17,Laporan Keuangan
+1018,Vina,TGS01,84,100,94,2296,10,17,Persamaan Dasar Akuntansi
+1018,Vina,TGS06,88,67,74,4436,8,21,Neraca Saldo
+1987,Nanda,TGS04,80,41,77,3072,2,28,Jurnal Umum
+1791,Qori,TGS06,65,75,42,3940,6,26,Neraca Saldo
+1999,Davin,TGS07,85,41,57,2423,3,23,Penyesuaian (AJP)
+1449,Xena,TGS02,44,78,89,3887,8,28,Bukti Transaksi
+1018,Vina,TGS02,88,78,66,2719,2,17,Bukti Transaksi
+1449,Xena,TGS04,93,56,65,2111,7,27,Jurnal Umum
+1064,Gita,TGS05,54,65,47,3492,8,22,Buku Besar
+1423,Yudi,TGS08,56,93,41,2763,6,22,Laporan Keuangan
+1761,Fajar,TGS07,66,92,62,2039,5,18,Penyesuaian (AJP)
+1653,Alya,TGS06,55,80,87,4158,1,21,Neraca Saldo
+1778,Joko,TGS05,72,83,47,4169,5,29,Buku Besar
+1464,Lutfi,TGS07,42,81,81,2948,3,22,Penyesuaian (AJP)
+1355,Bima,TGS07,53,73,78,1823,10,19,Penyesuaian (AJP)
+1018,Vina,TGS06,71,80,54,1905,8,25,Neraca Saldo
+1064,Gita,TGS03,81,69,100,2552,7,20,Klasifikasi Akun
+1778,Joko,TGS05,78,86,52,3179,1,23,Buku Besar
+1481,Eka,TGS05,62,49,47,3369,8,27,Buku Besar
+1481,Eka,TGS05,65,88,47,3055,5,28,Buku Besar
+1902,Oki,TGS02,97,80,45,2309,5,30,Bukti Transaksi
+1064,Gita,TGS07,62,71,40,2163,8,18,Penyesuaian (AJP)
+1064,Gita,TGS01,43,47,70,4262,9,25,Persamaan Dasar Akuntansi
+1423,Yudi,TGS02,100,63,79,4449,9,23,Bukti Transaksi
+1064,Gita,TGS01,51,58,71,4457,2,17,Persamaan Dasar Akuntansi
+1423,Yudi,TGS03,57,92,94,1847,8,24,Klasifikasi Akun
+1902,Oki,TGS08,87,79,91,3302,8,16,Laporan Keuangan
+1743,Umar,TGS05,93,93,79,4171,2,15,Buku Besar
+1423,Yudi,TGS08,91,89,89,4203,10,15,Laporan Keuangan
+1743,Umar,TGS01,87,48,41,3637,9,23,Persamaan Dasar Akuntansi
+1481,Eka,TGS01,41,73,40,2641,8,28,Persamaan Dasar Akuntansi
+1423,Yudi,TGS02,43,94,53,2446,2,29,Bukti Transaksi
+1778,Wildan,TGS07,72,57,71,2690,4,15,Penyesuaian (AJP)
+1355,Bima,TGS04,91,40,81,2532,4,26,Jurnal Umum
+1999,Davin,TGS04,44,69,88,2135,2,23,Jurnal Umum
+1355,Bima,TGS08,89,95,95,3435,8,25,Laporan Keuangan
+1778,Joko,TGS08,48,49,84,4259,8,21,Laporan Keuangan
+1064,Gita,TGS01,63,74,77,3855,4,21,Persamaan Dasar Akuntansi
+1255,Tio,TGS06,97,77,99,3073,3,19,Neraca Saldo
+1427,Mira,TGS04,81,57,84,3992,10,25,Jurnal Umum
+1138,Kayla,TGS01,96,85,93,3666,3,15,Persamaan Dasar Akuntansi
+1791,Qori,TGS06,95,64,62,4158,1,22,Neraca Saldo
+1203,Intan,TGS05,93,53,89,3075,9,21,Buku Besar
+1464,Lutfi,TGS02,51,92,76,2110,10,16,Bukti Transaksi
+1791,Qori,TGS06,53,76,76,3613,2,15,Neraca Saldo
+1987,Nanda,TGS04,96,92,87,2485,4,30,Jurnal Umum
+1064,Gita,TGS05,72,81,81,1859,6,16,Buku Besar
+1018,Vina,TGS04,99,99,44,4439,6,22,Jurnal Umum
+1115,Hadi,TGS03,54,44,46,3826,4,16,Klasifikasi Akun
+1449,Xena,TGS01,64,55,75,2899,4,16,Persamaan Dasar Akuntansi
+1115,Hadi,TGS07,45,93,65,2876,4,16,Penyesuaian (AJP)
+1761,Fajar,TGS06,84,54,53,2353,6,22,Neraca Saldo
+1255,Tio,TGS07,76,76,83,3823,9,28,Penyesuaian (AJP)
+1359,Putri,TGS03,77,61,54,4408,9,26,Klasifikasi Akun
+1791,Qori,TGS06,90,94,75,3624,2,17,Neraca Saldo
+1115,Hadi,TGS06,52,52,78,2178,1,19,Neraca Saldo
+1778,Joko,TGS07,72,62,69,3932,8,29,Penyesuaian (AJP)
+1481,Eka,TGS04,41,73,76,4369,4,15,Jurnal Umum
+1427,Mira,TGS02,59,44,62,2078,6,15,Bukti Transaksi
+1423,Yudi,TGS05,76,100,47,3657,10,17,Buku Besar
+1778,Wildan,TGS01,85,48,91,3405,3,16,Persamaan Dasar Akuntansi
+1999,Davin,TGS08,80,54,53,4326,6,15,Laporan Keuangan
+1743,Umar,TGS07,56,46,60,4127,2,20,Penyesuaian (AJP)
+1363,Zahra,TGS04,66,95,47,2222,9,19,Jurnal Umum

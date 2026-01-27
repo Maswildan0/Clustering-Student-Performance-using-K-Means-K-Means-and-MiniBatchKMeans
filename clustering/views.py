@@ -1,536 +1,543 @@
-
-
-
-
-
-from django.shortcuts import render, redirect
-from django.http import JsonResponse, Http404
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import io, base64
 import numpy as np
-from sklearn.cluster import KMeans, MiniBatchKMeans
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from io import BytesIO
+import base64
+import json
+from pathlib import Path
+
+from django.shortcuts import render
+from django.http import JsonResponse
+from django.conf import settings
+
+from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
+from sklearn.cluster import KMeans, MiniBatchKMeans
 from sklearn.metrics import (
-    silhouette_score, calinski_harabasz_score, davies_bouldin_score
+    silhouette_score, 
+    davies_bouldin_score, 
+    calinski_harabasz_score
 )
-import mysql.connector
+from sentence_transformers import SentenceTransformer
+from pathlib import Path
+from .ai_descriptions import generate_cluster_descriptions_with_ai
 
-# Import custom metrics
-from .utils.metrics import dunn_index, calculate_composite_score
+def load_csv_data(csv_path='data_asli2.csv'):
 
+    required_columns = [
+        'id_siswa', 
+        'nama_siswa', 
+        'kode_tugas',
+        'nilai_linear', 
+        'nilai_incremental', 
+        'nilai_exponential',
+        'frekuensi_jawab', 
+        'waktu_pengerjaan',
+        'pembayaran_biaya_di_muka', 'penerimaan_piutang_usaha',
+        'pembelian_perlengkapan', 'pembayaran_utang_usaha',
+        'pendapatan_diterima_di_muka', 'pembayaran_beban_operasional',
+        'utang_beban'
+    ]
+    
+    try:
+        if not Path(csv_path).is_absolute():
+            csv_path = Path(settings.BASE_DIR) / csv_path
+        
+        df = pd.read_csv(csv_path)
+        
+        missing_cols = set(required_columns) - set(df.columns)
+        if missing_cols:
+            raise ValueError(f"Missing required columns: {missing_cols}")
+        
+
+        numeric_cols = [
+            'nilai_linear', 'nilai_incremental', 'nilai_exponential',
+            'waktu_pengerjaan', 'frekuensi_jawab',
+            'pembayaran_biaya_di_muka', 'penerimaan_piutang_usaha',
+            'pembelian_perlengkapan', 'pembayaran_utang_usaha',
+            'pendapatan_diterima_di_muka', 'pembayaran_beban_operasional',
+            'utang_beban'
+        ]
+        df[numeric_cols] = df[numeric_cols].fillna(0)
+        
+
+        df['waktu_pengerjaan'] = df['waktu_pengerjaan'].clip(1800, 3600)
+        
+
+        transaction_cols = [
+            'pembayaran_biaya_di_muka', 'penerimaan_piutang_usaha',
+            'pembelian_perlengkapan', 'pembayaran_utang_usaha',
+            'pendapatan_diterima_di_muka', 'pembayaran_beban_operasional',
+            'utang_beban'
+        ]
+        for col in transaction_cols:
+            df[col] = df[col].clip(0, 3)
+        
+        return df
+    
+    except Exception as e:
+        raise RuntimeError(f"Failed to load CSV: {str(e)}")
+
+
+def aggregate_student_data(df):
+    agg_dict = {
+        'nilai_linear': 'mean',
+        'nilai_incremental': 'mean',
+        'nilai_exponential': 'mean',
+        'waktu_pengerjaan': 'mean',
+        'frekuensi_jawab': 'sum',
+        'pembayaran_biaya_di_muka': 'mean',
+        'penerimaan_piutang_usaha': 'mean',
+        'pembelian_perlengkapan': 'mean',
+        'pembayaran_utang_usaha': 'mean',
+        'pendapatan_diterima_di_muka': 'mean',
+        'pembayaran_beban_operasional': 'mean',
+        'utang_beban': 'mean',
+    }
+    
+    agg_df = df.groupby(['id_siswa', 'nama_siswa'], as_index=False).agg(agg_dict)
+    return agg_df
+
+
+def normalize_features(df,exclude_transactions=False):
+    if exclude_transactions:
+        feature_cols = [
+            'nilai_linear', 'nilai_incremental', 'nilai_exponential',
+            'waktu_pengerjaan', 'frekuensi_jawab'
+        ]
+    else:
+        feature_cols = [col for col in df.columns if col not in ['id_siswa', 'nama_siswa']]
+    
+    scaler = StandardScaler()
+    normalized_data = scaler.fit_transform(df[feature_cols])
+    
+    normalized_df = pd.DataFrame(
+        normalized_data, 
+        columns=feature_cols,
+        index=df.index
+    )
+    
+    normalized_df['id_siswa'] = df['id_siswa'].values
+    normalized_df['nama_siswa'] = df['nama_siswa'].values
+    
+    return normalized_df, scaler, feature_cols
+
+def dunn_index(X, labels):
+    unique_labels = np.unique(labels)
+    n_clusters = len(unique_labels)
+    
+    if n_clusters < 2:
+        return 0.0
+    
+    min_inter_dist = float('inf')
+    for i in range(n_clusters):
+        for j in range(i + 1, n_clusters):
+            cluster_i = X[labels == unique_labels[i]]
+            cluster_j = X[labels == unique_labels[j]]
+            
+            for point_i in cluster_i:
+                for point_j in cluster_j:
+                    dist = np.linalg.norm(point_i - point_j)
+                    min_inter_dist = min(min_inter_dist, dist)
+    
+    max_intra_dist = 0.0
+    for i in range(n_clusters):
+        cluster = X[labels == unique_labels[i]]
+        if len(cluster) > 1:
+            for p1 in cluster:
+                for p2 in cluster:
+                    dist = np.linalg.norm(p1 - p2)
+                    max_intra_dist = max(max_intra_dist, dist)
+    
+    if max_intra_dist == 0:
+        return 0.0
+    
+    return min_inter_dist / max_intra_dist
+
+
+def calculate_metrics(X, labels, model=None):
+    n_clusters = len(np.unique(labels))
+    metrics = {}
+    
+    if n_clusters > 1 and len(X) > n_clusters:
+        metrics['silhouette'] = silhouette_score(X, labels)
+        metrics['davies_bouldin'] = davies_bouldin_score(X, labels)
+        metrics['calinski_harabasz'] = calinski_harabasz_score(X, labels)
+        metrics['dunn'] = dunn_index(X, labels)
+    else:
+        metrics['silhouette'] = 0.0
+        metrics['davies_bouldin'] = 999.0
+        metrics['calinski_harabasz'] = 0.0
+        metrics['dunn'] = 0.0
+    
+    # if model is not None and hasattr(model, 'inertia_'):
+    #     metrics['inertia'] = model.inertia_
+    # else:
+    #     metrics['inertia'] = 0.0
+    
+    return metrics
+
+
+
+
+def calculate_composite_score(metrics):
+    silhouette = metrics['silhouette']
+    davies_bouldin = metrics['davies_bouldin']
+    dunn = metrics['dunn']
+    calinski = metrics['calinski_harabasz']
+    
+    db_score = 1 / (1 + davies_bouldin) if davies_bouldin > 0 else 0
+    ch_score = calinski / 1000.0
+    
+    composite = (
+        silhouette * 0.25 +
+        db_score * 0.25 +
+        dunn * 0.25 +
+        ch_score * 0.25
+    )
+    
+    return composite
+
+def fig_to_base64(fig):
+    buf = BytesIO()
+    fig.savefig(buf, format='png', bbox_inches='tight', dpi=100)
+    buf.seek(0)
+    img_base64 = base64.b64encode(buf.read()).decode('utf-8')
+    buf.close()
+    plt.close(fig)
+    return img_base64
+
+
+def create_scatter_plot(X, labels, title="Cluster Visualization"):
+    pca = PCA(n_components=2, random_state=42)
+    X_2d = pca.fit_transform(X)
+    
+    fig, ax = plt.subplots(figsize=(8, 6))
+    
+    unique_labels = sorted(set(labels))
+    colors = plt.cm.viridis(np.linspace(0, 1, len(unique_labels)))
+    
+    for cluster_id, color in zip(unique_labels, colors):
+        mask = labels == cluster_id
+        ax.scatter(
+            X_2d[mask, 0], 
+            X_2d[mask, 1], 
+            c=[color],
+            label=f'Cluster {cluster_id}',
+            s=80,
+            alpha=0.7,
+            edgecolors='black',
+            linewidth=0.5
+        )
+    
+    ax.set_xlabel(f'PC1 ({pca.explained_variance_ratio_[0]:.1%})', fontsize=11)
+    ax.set_ylabel(f'PC2 ({pca.explained_variance_ratio_[1]:.1%})', fontsize=11)
+    ax.set_title(title, fontsize=13, fontweight='bold')
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc='best', fontsize=9)
+    
+    plt.tight_layout()
+    return fig_to_base64(fig)
+
+def generate_cluster_descriptions(cluster_stats, agg_df, raw_df):
+
+    descriptions = {}
+    
+    transaction_cols = [
+        'pembayaran_biaya_di_muka',
+        'penerimaan_piutang_usaha',
+        'pembelian_perlengkapan',
+        'pembayaran_utang_usaha',
+        'pendapatan_diterima_di_muka',
+        'pembayaran_beban_operasional',
+        'utang_beban'
+    ]
+    
+    transaction_names = {
+        'pembayaran_biaya_di_muka': 'Pembayaran Biaya di Muka',
+        'penerimaan_piutang_usaha': 'Penerimaan Piutang Usaha',
+        'pembelian_perlengkapan': 'Pembelian Perlengkapan',
+        'pembayaran_utang_usaha': 'Pembayaran Utang Usaha',
+        'pendapatan_diterima_di_muka': 'Pendapatan Diterima di Muka',
+        'pembayaran_beban_operasional': 'Pembayaran Beban Operasional',
+        'utang_beban': 'Utang Beban'
+    }
+    
+    for cluster_id, stats in cluster_stats.items():
+        avg_linear = stats.get('nilai_linear', 0)
+        avg_incremental = stats.get('nilai_incremental', 0)
+        avg_exponential = stats.get('nilai_exponential', 0)
+        avg_time = stats.get('waktu_pengerjaan', 0)
+        
+        avg_score = (avg_linear + avg_incremental + avg_exponential) / 3
+        
+        trans_values = {col: stats.get(col, 0) for col in transaction_cols}
+        
+        sorted_trans = sorted(trans_values.items(), key=lambda x: x[1], reverse=True)
+        strongest = sorted_trans[:2]
+        weakest = sorted_trans[-2:]
+
+        if avg_score >= 90:
+            perf_desc = "nilai sangat tinggi"
+            speed_desc = "pengerjaan cepat" if avg_time < 2400 else "pengerjaan standar"
+        elif avg_score >= 80:
+            perf_desc = "nilai sedang"
+            speed_desc = "pengerjaan cukup baik" if avg_time < 2700 else "pengerjaan lambat"
+        else:
+            perf_desc = "nilai kurang"
+            speed_desc = "pengerjaan lambat" if avg_time > 3000 else "pengerjaan cukup"
+        
+        description = f"Cluster {cluster_id}: {perf_desc}, {speed_desc}. "
+        description += f"Rata-rata nilai: {avg_score:.1f}. "
+
+        description += f"Pola transaksi: dominan pada {transaction_names[strongest[0][0]]} ({strongest[0][1]:.1f}/3) "
+        description += f"dan {transaction_names[strongest[1][0]]} ({strongest[1][1]:.1f}/3), "
+        description += f"lemah pada {transaction_names[weakest[0][0]]} ({weakest[0][1]:.1f}/3)."
+        
+        descriptions[cluster_id] = description
+    
+    return descriptions
+
+def calculate_cluster_statistics(df, labels, feature_cols):
+    df_copy = df.copy()
+    df_copy['cluster'] = labels
+    
+    cluster_stats = {}
+    
+    for cluster_id in sorted(df_copy['cluster'].unique()):
+        cluster_data = df_copy[df_copy['cluster'] == cluster_id]
+        
+        stats = {
+            'count': len(cluster_data),
+            'percentage': len(cluster_data) / len(df_copy) * 100
+        }
+        
+        for col in feature_cols:
+            if col in cluster_data.columns:
+                stats[col] = cluster_data[col].mean()
+        
+        transaction_cols = [
+            'pembayaran_biaya_di_muka', 'penerimaan_piutang_usaha',
+            'pembelian_perlengkapan', 'pembayaran_utang_usaha',
+            'pendapatan_diterima_di_muka', 'pembayaran_beban_operasional',
+            'utang_beban'
+        ]
+        
+        for col in transaction_cols:
+            if col in df.columns:
+                stats[col] = df.loc[cluster_data.index, col].mean()
+        
+        cluster_stats[cluster_id] = stats
+    
+    return cluster_stats
 
 def index(request):
-    return render(request, "index.html")
-
-
-# def get_synthetic_data():
-#     """Load dataset - bisa dari CSV atau generate dummy data"""
-#     try:
-#         return pd.read_csv("synthetic_dataset.csv")
-#     except FileNotFoundError:
-#         # Generate dummy data jika CSV tidak ada
-#         np.random.seed(42)
-#         n_samples = 300
-#         data = {
-#             'id_siswa': range(1, n_samples + 1),
-#             'nama': [f'Student_{i}' for i in range(1, n_samples + 1)],
-#             'rata_linear': np.random.uniform(50, 100, n_samples),
-#             'rata_increment': np.random.uniform(40, 95, n_samples),
-#             'rata_exponential': np.random.uniform(45, 90, n_samples),
-#             'jml_jawab': np.random.randint(20, 100, n_samples)
-#         }
-#         return pd.DataFrame(data)
-
-def get_synthetic_data():
-    """Ambil dataset dari database MySQL"""
     try:
-        # Koneksi ke database
-        conn = mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="",  # ubah sesuai password MySQL-mu
-            database="jurnal_esaku"  # ubah sesuai nama database kamu
-        )
-
-        query = """
-        SELECT id_siswa, nama, rata_linear, rata_increment, rata_exponential, jml_jawab
-        FROM rekap_nilai_siswa
-        WHERE rata_linear IS NOT NULL
-        """
+        df = load_csv_data()
         
-        # Baca hasil query ke DataFrame
-        df = pd.read_sql(query, conn)
-        return df
-
-    except mysql.connector.Error as err:
-        print(f"❌ Error koneksi database: {err}")
-        # Kembalikan dataframe kosong biar sistem gak crash
-        return pd.DataFrame(columns=[
-            "id_siswa", "nama", "rata_linear", "rata_increment", "rata_exponential", "jml_jawab"
-        ])
-
-    finally:
-        if 'conn' in locals() and conn.is_connected():
-            conn.close()
-
-
-
-def fig_to_base64():
-    """Convert matplotlib figure to base64 string"""
-    buf = io.BytesIO()
-    plt.savefig(buf, format="png", bbox_inches="tight", dpi=120)
-    plt.close()
-    buf.seek(0)
-    return base64.b64encode(buf.read()).decode("utf-8")
-
-
-def landing_page(request):
-    return render(request, "landing.html")
-
-
-# ==================== UPDATED: Dashboard dengan Best Method ====================
-def dashboard(request):
-    """
-    Dashboard utama menampilkan 3 metode clustering dengan highlight 'Best Method'
-    berdasarkan composite score dari Silhouette, Davies-Bouldin, dan Dunn Index
-    """
-    k = int(request.GET.get("k", 3))
-    df = get_synthetic_data()
-    X = df[["rata_linear", "rata_increment", "rata_exponential", "jml_jawab"]].fillna(0)
-
-    # PCA untuk visualisasi 2D
-    pca = PCA(n_components=2, random_state=42)
-    X2 = pca.fit_transform(X)
-
-    # Dictionary untuk menyimpan hasil
-    results = {}
-    methods_info = []
-    
-    # === 1. KMeans (Random Initialization) ===
-    # km_rand = KMeans(n_clusters=k, init="random", n_init=10, random_state=42)
-    km_rand = KMeans(
-        n_clusters=k,
-        init="random",
-        n_init=20,
-        max_iter=500,
-        algorithm="lloyd",
-        random_state=None  # biarkan acak
-    )
-
-    labels_rand = km_rand.fit_predict(X)
-    
-    # Hitung semua metrik
-    sil_rand = silhouette_score(X, labels_rand)
-    db_rand = davies_bouldin_score(X, labels_rand)
-    dunn_rand = dunn_index(X, labels_rand)
-    
-    # Plot
-    plt.figure(figsize=(6, 5))
-    for c in sorted(set(labels_rand)):
-        pts = X2[labels_rand == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=30, label=f"Cluster {c}", alpha=0.7)
-    plt.legend()
-    plt.title("KMeans (Random Initialization)")
-    plt.xlabel("PC1")
-    plt.ylabel("PC2")
-    plt.grid(True, alpha=0.3)
-    
-    results['kmeans'] = {
-        'image': fig_to_base64(),
-        'name': 'KMeans',
-        'description': 'Standard KMeans with random initialization',
-        'silhouette': round(sil_rand, 4),
-        'davies_bouldin': round(db_rand, 4),
-        'dunn': round(dunn_rand, 4),
-        'n_clusters': k
-    }
-    
-    methods_info.append({
-        'key': 'kmeans',
-        'silhouette': sil_rand,
-        'davies_bouldin': db_rand,
-        'dunn': dunn_rand
-    })
-
-    # === 2. KMeans++ ===
-    # km_pp = KMeans(n_clusters=k, init="k-means++", n_init=10, random_state=42)
-    km_pp = KMeans(
-        n_clusters=k,
-        init="k-means++",
-        n_init=10,
-        max_iter=300,
-        algorithm="lloyd",
-        random_state=42
-    )
-
-    labels_pp = km_pp.fit_predict(X)
-    
-    sil_pp = silhouette_score(X, labels_pp)
-    db_pp = davies_bouldin_score(X, labels_pp)
-    dunn_pp = dunn_index(X, labels_pp)
-    
-    plt.figure(figsize=(6, 5))
-    for c in sorted(set(labels_pp)):
-        pts = X2[labels_pp == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=30, label=f"Cluster {c}", alpha=0.7)
-    plt.legend()
-    plt.title("KMeans++")
-    plt.xlabel("PC1")
-    plt.ylabel("PC2")
-    plt.grid(True, alpha=0.3)
-    
-    results['kmeans_plus'] = {
-        'image': fig_to_base64(),
-        'name': 'KMeans++',
-        'description': 'KMeans with smart initialization (k-means++)',
-        'silhouette': round(sil_pp, 4),
-        'davies_bouldin': round(db_pp, 4),
-        'dunn': round(dunn_pp, 4),
-        'n_clusters': k
-    }
-    
-    methods_info.append({
-        'key': 'kmeans_plus',
-        'silhouette': sil_pp,
-        'davies_bouldin': db_pp,
-        'dunn': dunn_pp
-    })
-
-    # === 3. MiniBatchKMeans ===
-    # mbk = MiniBatchKMeans(n_clusters=k, init="k-means++", n_init=10, 
-    #                       batch_size=256, random_state=42)
-    mbk = MiniBatchKMeans(
-        n_clusters=k,
-        init="k-means++",
-        batch_size=64,  # kecilin supaya batch effect terasa
-        max_iter=100,
-        max_no_improvement=10,
-        n_init=3,
-        random_state=42
-    )
-
-    labels_mbk = mbk.fit_predict(X)
-    
-    sil_mbk = silhouette_score(X, labels_mbk)
-    db_mbk = davies_bouldin_score(X, labels_mbk)
-    dunn_mbk = dunn_index(X, labels_mbk)
-    
-    plt.figure(figsize=(6, 5))
-    for c in sorted(set(labels_mbk)):
-        pts = X2[labels_mbk == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=30, label=f"Cluster {c}", alpha=0.7)
-    plt.legend()
-    plt.title("MiniBatchKMeans")
-    plt.xlabel("PC1")
-    plt.ylabel("PC2")
-    plt.grid(True, alpha=0.3)
-    
-    results['minibatch'] = {
-        'image': fig_to_base64(),
-        'name': 'MiniBatchKMeans',
-        'description': 'Scalable variant using mini-batches',
-        'silhouette': round(sil_mbk, 4),
-        'davies_bouldin': round(db_mbk, 4),
-        'dunn': round(dunn_mbk, 4),
-        'n_clusters': k
-    }
-    
-    methods_info.append({
-        'key': 'minibatch',
-        'silhouette': sil_mbk,
-        'davies_bouldin': db_mbk,
-        'dunn': dunn_mbk
-    })
-
-    # === Hitung Composite Score untuk menentukan Best Method ===
-    all_silhouettes = [m['silhouette'] for m in methods_info]
-    all_davies = [m['davies_bouldin'] for m in methods_info]
-    all_dunns = [m['dunn'] for m in methods_info]
-    
-    best_method = None
-    best_score = -1
-    
-    for method in methods_info:
-        composite = calculate_composite_score(
-            method['silhouette'],
-            method['davies_bouldin'],
-            method['dunn'],
-            all_silhouettes,
-            all_davies,
-            all_dunns
-        )
-        method['composite_score'] = round(composite, 4)
-        results[method['key']]['composite_score'] = round(composite, 4)
+        agg_df = aggregate_student_data(df)
         
-        if composite > best_score:
-            best_score = composite
-            best_method = method['key']
-    
-    # Tandai metode terbaik
-    if best_method:
-        results[best_method]['is_best'] = True
+        normalized_df, scaler, feature_cols = normalize_features(agg_df, exclude_transactions=True)
 
-    return render(request, "dashboard.html", {
-        "results": results,
-        "k": k,
-        "total_data": len(df),
-        "best_method": best_method
-    })
+        X = normalized_df[feature_cols].values
 
+        n_clusters = int(request.GET.get('n_clusters', 3))
 
-# ==================== UPDATED: Detail Method dengan semua metrik ====================
-def detail_method(request, method):
-    """
-    Halaman detail untuk satu metode clustering
-    Menampilkan scatter plot + semua metrik evaluasi + tabel data
-    """
-    k = int(request.GET.get("k", 3))
-    df = get_synthetic_data()
-    X = df[["rata_linear", "rata_increment", "rata_exponential", "jml_jawab"]].fillna(0)
+        kmeans = KMeans(
+            n_clusters=n_clusters, 
+            init='random', 
+            n_init=20,
+            max_iter=500,
+            random_state=None
+        )
+        labels_random = kmeans.fit_predict(X)
+        metrics_random = calculate_metrics(X, labels_random, kmeans)
+        composite_random = calculate_composite_score(metrics_random)
+        viz_random = create_scatter_plot(X, labels_random, "KMeans (Random)")
 
-    # PCA untuk visualisasi
-    pca = PCA(n_components=2, random_state=42)
-    X2 = pca.fit_transform(X)
+        kmeans_pp = KMeans(
+            n_clusters=n_clusters, 
+            init='k-means++', 
+            n_init=10,
+            max_iter=300,
+            random_state=None
+        )
+        labels_pp = kmeans_pp.fit_predict(X)
+        metrics_pp = calculate_metrics(X, labels_pp, kmeans_pp)
+        composite_pp = calculate_composite_score(metrics_pp)
+        viz_pp = create_scatter_plot(X, labels_pp, "kmeans_++")
 
-    # Pilih metode clustering
-    method = method.lower()
-    
-    if method == "kmeans":
-        model = KMeans(n_clusters=k, init="random", n_init=10, random_state=42)
-        method_name = "KMeans (Random Init)"
-    elif method == "kmeans_plus":
-        model = KMeans(n_clusters=k, init="k-means++", n_init=10, random_state=42)
-        method_name = "KMeans++"
-    elif method == "minibatch":
-        model = MiniBatchKMeans(n_clusters=k, init="k-means++", n_init=10, 
-                               batch_size=256, random_state=42)
-        method_name = "MiniBatchKMeans"
-    else:
-        raise Http404("Method not found")
+        mb_kmeans = MiniBatchKMeans(
+            n_clusters=n_clusters, 
+            init='k-means++',
+            batch_size=64,
+            max_iter=100,
+            n_init=3,
+            random_state=None
+        )
+        labels_mb = mb_kmeans.fit_predict(X)
+        metrics_mb = calculate_metrics(X, labels_mb, mb_kmeans)
+        composite_mb = calculate_composite_score(metrics_mb)
+        viz_mb = create_scatter_plot(X, labels_mb, "MiniBatchKMeans")
 
-    # Fit model
-    labels = model.fit_predict(X)
-    
-    # Buat scatter plot
-    plt.figure(figsize=(8, 6))
-    for c in sorted(set(labels)):
-        pts = X2[labels == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=40, label=f"Cluster {c}", alpha=0.7)
-    plt.legend()
-    plt.title(f"{method_name} - Clustering Results (k={k})")
-    plt.xlabel("PC1 (First Principal Component)")
-    plt.ylabel("PC2 (Second Principal Component)")
-    plt.grid(True, alpha=0.3)
-    img_base64 = fig_to_base64()
-
-    # Tambahkan cluster label ke dataframe
-    df["cluster"] = labels
-    
-    # === Hitung SEMUA metrik evaluasi ===
-    metrics = {
-        'silhouette': round(silhouette_score(X, labels), 4),
-        'calinski': round(calinski_harabasz_score(X, labels), 2),
-        'davies_bouldin': round(davies_bouldin_score(X, labels), 4),
-        'dunn': round(dunn_index(X, labels), 4),
-        'inertia': round(model.inertia_, 2) if hasattr(model, 'inertia_') else None
-    }
-
-    # Statistik per cluster
-    cluster_stats = []
-    for cluster_id in sorted(df["cluster"].unique()):
-        cluster_df = df[df["cluster"] == cluster_id]
-        cluster_stats.append({
-            'cluster_id': cluster_id,
-            'count': len(cluster_df),
-            'avg_linear': round(cluster_df['rata_linear'].mean(), 2),
-            'avg_increment': round(cluster_df['rata_increment'].mean(), 2),
-            'avg_exponential': round(cluster_df['rata_exponential'].mean(), 2),
-            'avg_jawab': round(cluster_df['jml_jawab'].mean(), 2),
-        })
-
-    # Data tabel (first 100 rows)
-    table_data = df.head(100).to_dict(orient='records')
-
-    return render(request, "detail_method.html", {
-        "method_name": method_name,
-        "method": method,
-        "img_base64": img_base64,
-        "metrics": metrics,
-        "cluster_stats": cluster_stats,
-        "table_data": table_data,
-        "k": k,
-        "total_data": len(df)
-    })
-
-
-# ==================== Existing Views (Unchanged) ====================
-def show_clusters(request):
-    k = int(request.GET.get("k", 3))
-    df = get_synthetic_data()
-    X = df[["rata_linear", "rata_increment", "rata_exponential", "jml_jawab"]].fillna(0)
-
-    kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
-    labels = kmeans.fit_predict(X)
-
-    pca = PCA(n_components=2, random_state=42)
-    X2 = pca.fit_transform(X)
-
-    plt.figure(figsize=(6, 5))
-    for c in sorted(set(labels)):
-        pts = X2[labels == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=30, label=f"Cluster {c}")
-    plt.legend()
-    plt.title("Clustering Result")
-    img_base64 = fig_to_base64()
-
-    df["cluster"] = labels
-    cluster_data = {}
-    for cluster_id in sorted(df["cluster"].unique()):
-        cluster_data[cluster_id] = df[df["cluster"] == cluster_id].to_dict(orient="records")
-
-    return render(request, "cluster.html", {
-        "img_base64": img_base64,
-        "cluster_data": cluster_data
-    })
-
-
-def evaluate_clustering(X, labels_dict, df):
-    results = {}
-    for method, labels in labels_dict.items():
-        results[method] = {
-            "silhouette": float(silhouette_score(X, labels)),
-            "calinski": float(calinski_harabasz_score(X, labels)),
-            "davies_bouldin": float(davies_bouldin_score(X, labels)),
-            "dunn": float(dunn_index(X, labels))
+        results = {
+            'kmeans': {
+                'labels': labels_random,
+                'metrics': metrics_random,
+                'composite_score': composite_random,
+                'visualization': viz_random
+            },
+            'kmeans_++': {
+                'labels': labels_pp,
+                'metrics': metrics_pp,
+                'composite_score': composite_pp,
+                'visualization': viz_pp
+            },
+            'minibatchkmeans': {
+                'labels': labels_mb,
+                'metrics': metrics_mb,
+                'composite_score': composite_mb,
+                'visualization': viz_mb
+            }
         }
-    return results
-
-
-def synthetic_optimal_k_analysis(request):
-    df = get_synthetic_data()
-    X = df[["rata_linear", "rata_increment", "rata_exponential", "jml_jawab"]].fillna(0)
+        
+        best_method = max(results.keys(), key=lambda k: results[k]['composite_score'])
+        
+        comparison_data = []
+        for method_name, result in results.items():
+            comparison_data.append({
+                'method': method_name,
+                'method_display': method_name.replace('_', ' ').upper(),
+                'silhouette': round(result['metrics']['silhouette'], 4),
+                'davies_bouldin': round(result['metrics']['davies_bouldin'], 4),
+                'dunn': round(result['metrics']['dunn'], 4),
+                'calinski_harabasz': round(result['metrics']['calinski_harabasz'], 2),
+                # 'inertia': round(result['metrics']['inertia'], 2),
+                'composite_score': round(result['composite_score'], 4),
+                'visualization': result['visualization']
+            })
+        
+        context = {
+            'comparison_data': comparison_data,
+            'best_method': best_method,
+            'best_method_display': best_method.replace('_', ' ').upper(),
+            'n_clusters': n_clusters,
+            'total_students': len(agg_df)
+        }
+        
+        return render(request, 'clustering/index.html', context)
     
-    max_k = int(request.GET.get("max_k", 8))
-    k_range = range(2, max_k + 1)
-    inertias, silhouette_scores = [], []
-
-    for k in k_range:
-        kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
-        labels = kmeans.fit_predict(X)
-        inertias.append(kmeans.inertia_)
-        silhouette_scores.append(silhouette_score(X, labels))
-
-    plt.figure(figsize=(12, 5))
-    plt.subplot(1, 2, 1)
-    plt.plot(k_range, inertias, 'bo-')
-    plt.title('Elbow Method')
-    plt.xlabel('Number of Clusters (k)')
-    plt.ylabel('Inertia')
-    plt.grid(True)
-
-    plt.subplot(1, 2, 2)
-    plt.plot(k_range, silhouette_scores, 'ro-')
-    plt.title('Silhouette Score')
-    plt.xlabel('Number of Clusters (k)')
-    plt.ylabel('Silhouette Score')
-    plt.grid(True)
-
-    plt.tight_layout()
-    img_optimal_k = fig_to_base64()
-
-    k_analysis_data = []
-    for i, k in enumerate(k_range):
-        k_analysis_data.append({
-            "k": k,
-            "inertia": round(inertias[i], 2),
-            "silhouette": round(silhouette_scores[i], 4),
-        })
-
-    return render(request, "optimal_k.html", {
-        "img_optimal_k": img_optimal_k,
-        "k_analysis_data": k_analysis_data,
-        "recommended_k": k_range[silhouette_scores.index(max(silhouette_scores))]
-    })
+    except Exception as e:
+        return render(request, 'clustering/error.html', {'error': str(e)})
 
 
-def synthetic_evaluation(request):
-    k = int(request.GET.get("k", 3))
-    df = get_synthetic_data()
-    X = df[["rata_linear", "rata_increment", "rata_exponential", "jml_jawab"]].fillna(0)
+def detail_method(request, method_name):
+    try:
+        df = load_csv_data()
+        agg_df = aggregate_student_data(df)
+        normalized_df, scaler, feature_cols = normalize_features(agg_df, exclude_transactions=True)
+        
+        X = normalized_df[feature_cols].values
+        n_clusters = int(request.GET.get('n_clusters', 3))
 
-    km_rand = KMeans(n_clusters=k, init="random", n_init=10, random_state=42)
-    km_pp = KMeans(n_clusters=k, init="k-means++", n_init=10, random_state=42)
-    mbk = MiniBatchKMeans(n_clusters=k, init="k-means++", n_init=10, 
-                         batch_size=256, random_state=42)
+        if method_name == 'kmeans':
+            model = KMeans(n_clusters=n_clusters, init='random', n_init=10, random_state=42)
+        elif method_name == 'kmeans_++':
+            model = KMeans(n_clusters=n_clusters, init='k-means++', n_init=10, random_state=42)
+        elif method_name == 'minibatchkmeans':
+            model = MiniBatchKMeans(n_clusters=n_clusters, random_state=42, batch_size=100)
+        else:
+            raise ValueError(f"Unknown method: {method_name}")
+        
+        labels = model.fit_predict(X)
+        metrics = calculate_metrics(X, labels, model)
+        
+        agg_df['cluster'] = labels
 
-    labels_dict = {
-        'KMeans_Random': km_rand.fit_predict(X),
-        'KMeans_Plus': km_pp.fit_predict(X),
-        'MiniBatchKMeans': mbk.fit_predict(X)
-    }
+        cluster_stats = calculate_cluster_statistics(agg_df, labels, feature_cols)
+        
+        cluster_descriptions = generate_cluster_descriptions_with_ai(cluster_stats, agg_df)
+        print("=" * 50)
+        print("DEBUG: cluster_descriptions =", cluster_descriptions)
+        print("=" * 50)
 
-    evaluation_results = evaluate_clustering(X, labels_dict, df)
+        viz_scatter = create_scatter_plot(X, labels, f"Method: {method_name}")
 
-    summary_stats = {
-        'total_students': len(df),
-        'total_features': X.shape[1],
-        'k_clusters': k,
-        'best_method': max(evaluation_results.keys(), 
-                          key=lambda x: evaluation_results[x]['silhouette'])
-    }
+        viz_scatter = create_scatter_plot(X, labels, f"Method: {method_name}")
 
-    return render(request, "evaluation.html", {
-        "evaluation_results": evaluation_results,
-        "summary_stats": summary_stats,
-        "k": k
-    })
+        cluster_details = []
+        for cluster_id in sorted(np.unique(labels)):
+            cluster_students = agg_df[agg_df['cluster'] == cluster_id]
+            
+            student_columns = [
+                'id_siswa', 'nama_siswa', 
+                'nilai_linear', 'nilai_incremental', 'nilai_exponential',
+                'waktu_pengerjaan', 'frekuensi_jawab'
+            ]
+            
+            cluster_details.append({
+                'cluster_id': cluster_id,
+                'count': len(cluster_students),
+                'description': cluster_descriptions.get(cluster_id, "No description available"),
+                'students': cluster_students[student_columns].to_dict('records')[:10]
+            })
+        
+        context = {
+            'method_name': method_name,
+            'method_display': method_name.replace('_', ' ').upper(),
+            'metrics': metrics,
+            'composite_score': calculate_composite_score(metrics),
+            'n_clusters': n_clusters,
+            'total_data': len(agg_df),
+            'visualization': viz_scatter,
+            'cluster_details': cluster_details,
+            'cluster_descriptions': cluster_descriptions
+        }
+        
+        return render(request, 'clustering/detail.html', context)
+    
+    except Exception as e:
+        return render(request, 'clustering/error.html', {'error': str(e)})
 
 
-def synthetic_compare(request):
-    k = int(request.GET.get("k", 3))
-    df = get_synthetic_data()
-    X = df[["rata_linear", "rata_increment", "rata_exponential", "jml_jawab"]].fillna(0)
-
-    pca = PCA(n_components=2, random_state=42)
-    X2 = pca.fit_transform(X)
-
-    # KMeans Random
-    km_rand = KMeans(n_clusters=k, init="random", n_init=10, random_state=42)
-    labels_rand = km_rand.fit_predict(X)
-    plt.figure(figsize=(4.6, 4.2))
-    for c in sorted(set(labels_rand)):
-        pts = X2[labels_rand == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=28, label=f"Cluster {c}")
-    plt.title("KMeans (init=random)")
-    img_kmeans_random = fig_to_base64()
-
-    # KMeans++
-    km_pp = KMeans(n_clusters=k, init="k-means++", n_init=10, random_state=42)
-    labels_pp = km_pp.fit_predict(X)
-    plt.figure(figsize=(4.6, 4.2))
-    for c in sorted(set(labels_pp)):
-        pts = X2[labels_pp == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=28, label=f"Cluster {c}")
-    plt.title("KMeans++")
-    img_kmeans_pp = fig_to_base64()
-
-    # MiniBatch
-    mbk = MiniBatchKMeans(n_clusters=k, init="k-means++", n_init=10, 
-                         batch_size=256, random_state=42)
-    labels_mbk = mbk.fit_predict(X)
-    plt.figure(figsize=(4.6, 4.2))
-    for c in sorted(set(labels_mbk)):
-        pts = X2[labels_mbk == c]
-        plt.scatter(pts[:, 0], pts[:, 1], s=28, label=f"Cluster {c}")
-    plt.title("MiniBatchKMeans")
-    img_minibatch = fig_to_base64()
-
-    return render(request, "compare.html", {
-        "img_kmeans_random": img_kmeans_random,
-        "img_kmeans_pp": img_kmeans_pp,
-        "img_minibatch": img_minibatch,
-        "k": k
-    })
+def export_results(request, method_name):
+    try:
+        df = load_csv_data()
+        agg_df = aggregate_student_data(df)
+        normalized_df, scaler, feature_cols = normalize_features(agg_df, exclude_transactions=True)
+        
+        X = normalized_df[feature_cols].values
+        n_clusters = int(request.GET.get('n_clusters', 3))
+        
+        if method_name == 'kmeans':
+            model = KMeans(n_clusters=n_clusters, init='random', n_init=10, random_state=42)
+        elif method_name == 'kmeans_++':
+            model = KMeans(n_clusters=n_clusters, init='k-means++', n_init=10, random_state=42)
+        elif method_name == 'minibatchkmeans':
+            model = MiniBatchKMeans(n_clusters=n_clusters, random_state=42, batch_size=100)
+        else:
+            raise ValueError(f"Unknown method: {method_name}")
+        
+        labels = model.fit_predict(X)
+        agg_df['cluster'] = labels
+        
+        export_data = {
+            'method': method_name,
+            'n_clusters': n_clusters,
+            'students': []
+        }
+        
+        for _, row in agg_df.iterrows():
+            export_data['students'].append({
+                'id_siswa': int(row['id_siswa']),
+                'nama_siswa': row['nama_siswa'],
+                'cluster': int(row['cluster']),
+                'nilai_rata_rata': float((row['nilai_linear'] + row['nilai_incremental'] + row['nilai_exponential']) / 3)
+            })
+        
+        return JsonResponse(export_data)
+    
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)

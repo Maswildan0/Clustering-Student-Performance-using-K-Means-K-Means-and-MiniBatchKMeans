@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Clustering System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .error-container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            text-align: center;
+        }
+        .error-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #e74c3c;
+            text-align: left;
+        }
+        .error-message pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+        .back-btn:hover {
+            background: #5568d3;
+        }
+        .help-text {
+            color: #666;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .help-text strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">⚠️</div>
+        <h1>Oops! Something Went Wrong</h1>
+        <p style="color: #666; margin-bottom: 20px;">
+            The clustering system encountered an error while processing your request.
+        </p>
+        
+        {% if error %}
+        <div class="error-message">
+            <strong>Error Details:</strong>
+            <pre>{{ error }}</pre>
+        </div>
+        {% endif %}
+        
+        <div class="help-text">
+            <strong>Common issues:</strong><br>
+            • CSV file not found or has missing columns<br>
+            • Invalid data format in CSV<br>
+            • Required dependencies not installed<br>
+            • Template files missing
+        </div>
+        
+        <a href="/" class="back-btn">🏠 Go to Homepage</a>
+    </div>
+</body>
+</html>

@@ -13,3 +13,6 @@ matplotlib>=3.7.0
 # Optional: untuk deployment
 gunicorn>=21.0.0
 python-decouple>=3.8
+
+
+sentence-transformers>=2.2.0

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Preview</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        #loading {
+            display: none;
+            padding: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Preview Data</h2>
+
+    <div class="btn-container">
+        <button onclick="loadData('aggregate')">Lihat Agregasi</button>
+        <button onclick="loadData('normalized')">Lihat Normalize</button>
+        <button onclick="loadData('embedding')">Lihat Embedding</button>
+    </div>
+
+    <div id="loading">Loading...</div>
+
+    <table id="dataTable"></table>
+
+    <script>
+        function loadData(type) {
+            let url = "";
+
+            if (type === 'aggregate') url = "/show_aggregate/";
+            if (type === 'normalized') url = "/show_normalized/";
+            if (type === 'embedding') url = "/show_embeddings/";
+
+            document.getElementById("loading").style.display = "block";
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("loading").style.display = "none";
+                    buildTable(data);
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("Gagal mengambil data");
+                });
+        }
+
+        function buildTable(data) {
+            const table = document.getElementById("dataTable");
+            table.innerHTML = "";
+
+            if (data.length === 0) {
+                table.innerHTML = "<tr><td>Data kosong</td></tr>";
+                return;
+            }
+
+            // Create header
+            const headerRow = document.createElement("tr");
+            Object.keys(data[0]).forEach(key => {
+                const th = document.createElement("th");
+                th.textContent = key;
+                headerRow.appendChild(th);
+            });
+            table.appendChild(headerRow);
+
+            // Create rows
+            data.forEach(row => {
+                const tr = document.createElement("tr");
+                Object.values(row).forEach(value => {
+                    const td = document.createElement("td");
+                    td.textContent = value;
+                    tr.appendChild(td);
+                });
+                table.appendChild(tr);
+            });
+        }
+    </script>
+
+</body>
+</html>

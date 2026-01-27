@@ -1,0 +1,901 @@
+id_siswa,nama,kode_tugas,nilai_linear,nilai_incremental,nilai_exponential,waktu_pengerjaan,frekuensi_jawab,jawab_benar,label_konsep
+1280,Siswa281,TGS01,31,68,68,3588,5,27,Persamaan Dasar Akuntansi
+1184,Siswa185,TGS06,1,77,91,4057,4,4,Neraca Saldo
+1138,Siswa139,TGS01,67,4,30,4352,3,26,Persamaan Dasar Akuntansi
+1169,Siswa170,TGS07,24,48,39,4404,2,0,Penyesuaian (AJP)
+1375,Siswa376,TGS04,90,47,35,1946,6,12,Jurnal Umum
+1100,Siswa101,TGS06,14,26,68,3045,7,4,Neraca Saldo
+1421,Siswa422,TGS01,9,100,37,4100,7,12,Persamaan Dasar Akuntansi
+1400,Siswa401,TGS08,48,32,73,3248,4,10,Laporan Keuangan
+1195,Siswa196,TGS07,97,86,89,3814,8,11,Penyesuaian (AJP)
+1034,Siswa035,TGS03,62,20,81,2618,9,7,Klasifikasi Akun
+1478,Siswa479,TGS05,55,42,41,3522,2,13,Buku Besar
+1062,Siswa063,TGS08,94,51,17,3214,3,2,Laporan Keuangan
+1376,Siswa377,TGS07,76,60,45,4171,3,16,Penyesuaian (AJP)
+1469,Siswa470,TGS03,91,33,49,4124,9,26,Klasifikasi Akun
+1322,Siswa323,TGS03,59,15,81,4467,10,24,Klasifikasi Akun
+1342,Siswa343,TGS06,89,82,15,4178,8,30,Neraca Saldo
+1406,Siswa407,TGS01,48,52,50,3738,9,18,Persamaan Dasar Akuntansi
+1319,Siswa320,TGS03,65,87,65,2693,10,28,Klasifikasi Akun
+1027,Siswa028,TGS02,93,83,94,2455,8,11,Bukti Transaksi
+1180,Siswa181,TGS06,23,38,55,2686,9,20,Neraca Saldo
+1149,Siswa150,TGS07,25,51,38,2503,1,17,Penyesuaian (AJP)
+1050,Siswa051,TGS02,90,65,86,4464,8,5,Bukti Transaksi
+1456,Siswa457,TGS01,51,99,99,2483,4,18,Persamaan Dasar Akuntansi
+1064,Siswa065,TGS07,12,69,58,2076,5,0,Penyesuaian (AJP)
+1319,Siswa320,TGS04,17,93,3,2349,7,23,Jurnal Umum
+1479,Siswa480,TGS06,74,11,66,2183,6,27,Neraca Saldo
+1031,Siswa032,TGS03,75,33,55,2707,9,1,Klasifikasi Akun
+1321,Siswa322,TGS08,56,30,99,2856,5,20,Laporan Keuangan
+1350,Siswa351,TGS01,84,65,86,3451,6,5,Persamaan Dasar Akuntansi
+1491,Siswa492,TGS08,18,64,54,3784,1,19,Laporan Keuangan
+1058,Siswa059,TGS05,21,99,48,2373,6,24,Buku Besar
+1019,Siswa020,TGS04,23,25,23,2969,4,7,Jurnal Umum
+1371,Siswa372,TGS07,81,9,29,1861,4,9,Penyesuaian (AJP)
+1124,Siswa125,TGS08,36,45,10,3210,1,5,Laporan Keuangan
+1070,Siswa071,TGS03,83,11,93,2615,5,6,Klasifikasi Akun
+1090,Siswa091,TGS04,3,25,93,2805,8,2,Jurnal Umum
+1209,Siswa210,TGS02,13,47,43,4008,6,13,Bukti Transaksi
+1424,Siswa425,TGS04,81,61,89,3030,7,11,Jurnal Umum
+1033,Siswa034,TGS03,18,19,26,1929,5,9,Klasifikasi Akun
+1358,Siswa359,TGS07,77,6,38,3884,5,16,Penyesuaian (AJP)
+1416,Siswa417,TGS02,87,89,21,4446,7,20,Bukti Transaksi
+1387,Siswa388,TGS02,33,77,93,4091,6,9,Bukti Transaksi
+1269,Siswa270,TGS04,52,8,3,3381,2,8,Jurnal Umum
+1339,Siswa340,TGS04,98,73,25,3649,4,18,Jurnal Umum
+1380,Siswa381,TGS03,36,35,35,2443,1,10,Klasifikasi Akun
+1124,Siswa125,TGS01,61,73,37,3958,6,13,Persamaan Dasar Akuntansi
+1410,Siswa411,TGS03,99,85,21,3977,3,22,Klasifikasi Akun
+1214,Siswa215,TGS06,14,79,69,3982,4,0,Neraca Saldo
+1105,Siswa106,TGS07,56,34,0,2618,2,10,Penyesuaian (AJP)
+1272,Siswa273,TGS05,45,38,73,2090,8,20,Buku Besar
+1124,Siswa125,TGS02,50,78,32,3409,8,0,Bukti Transaksi
+1231,Siswa232,TGS01,37,51,24,3059,10,28,Persamaan Dasar Akuntansi
+1072,Siswa073,TGS03,75,2,93,3885,9,7,Klasifikasi Akun
+1048,Siswa049,TGS01,31,34,75,2443,4,21,Persamaan Dasar Akuntansi
+1491,Siswa492,TGS03,91,84,49,2372,9,3,Klasifikasi Akun
+1362,Siswa363,TGS02,11,65,62,1953,8,5,Bukti Transaksi
+1232,Siswa233,TGS07,90,26,34,2599,8,25,Penyesuaian (AJP)
+1121,Siswa122,TGS03,1,32,24,3836,7,6,Klasifikasi Akun
+1162,Siswa163,TGS03,70,71,49,3655,9,25,Klasifikasi Akun
+1097,Siswa098,TGS07,95,37,62,2284,6,24,Penyesuaian (AJP)
+1063,Siswa064,TGS02,96,20,1,2170,3,10,Bukti Transaksi
+1476,Siswa477,TGS03,29,60,6,3974,3,4,Klasifikasi Akun
+1338,Siswa339,TGS05,34,93,85,2875,2,18,Buku Besar
+1320,Siswa321,TGS06,69,26,21,2615,1,0,Neraca Saldo
+1424,Siswa425,TGS05,4,42,35,3560,9,1,Buku Besar
+1083,Siswa084,TGS05,91,92,22,4476,9,5,Buku Besar
+1381,Siswa382,TGS04,89,58,47,2410,7,25,Jurnal Umum
+1179,Siswa180,TGS05,36,69,48,3916,5,14,Buku Besar
+1335,Siswa336,TGS06,64,14,81,2009,5,6,Neraca Saldo
+1259,Siswa260,TGS07,86,3,51,2614,5,27,Penyesuaian (AJP)
+1491,Siswa492,TGS04,15,100,35,4389,10,21,Jurnal Umum
+1011,Siswa012,TGS04,85,39,35,4082,1,12,Jurnal Umum
+1039,Siswa040,TGS01,31,36,34,4048,3,3,Persamaan Dasar Akuntansi
+1461,Siswa462,TGS06,94,31,40,4363,3,23,Neraca Saldo
+1455,Siswa456,TGS06,33,76,23,2436,3,3,Neraca Saldo
+1243,Siswa244,TGS04,66,98,51,4376,5,1,Jurnal Umum
+1000,Siswa001,TGS07,38,43,94,4300,5,18,Penyesuaian (AJP)
+1453,Siswa454,TGS02,95,11,84,2857,1,22,Bukti Transaksi
+1384,Siswa385,TGS06,33,59,82,3276,9,21,Neraca Saldo
+1354,Siswa355,TGS08,83,77,29,2924,8,13,Laporan Keuangan
+1215,Siswa216,TGS08,57,92,84,1851,9,15,Laporan Keuangan
+1284,Siswa285,TGS01,1,23,71,3467,10,28,Persamaan Dasar Akuntansi
+1473,Siswa474,TGS03,95,85,23,3751,5,1,Klasifikasi Akun
+1281,Siswa282,TGS08,62,43,73,4252,1,8,Laporan Keuangan
+1231,Siswa232,TGS03,55,63,49,3745,1,17,Klasifikasi Akun
+1302,Siswa303,TGS08,56,70,36,4092,2,27,Laporan Keuangan
+1395,Siswa396,TGS03,71,36,1,3351,5,15,Klasifikasi Akun
+1323,Siswa324,TGS02,14,26,22,3527,8,23,Bukti Transaksi
+1134,Siswa135,TGS07,53,84,36,3074,1,27,Penyesuaian (AJP)
+1418,Siswa419,TGS03,72,94,37,3507,6,19,Klasifikasi Akun
+1482,Siswa483,TGS02,10,5,59,2053,7,2,Bukti Transaksi
+1342,Siswa343,TGS01,5,50,1,2456,5,14,Persamaan Dasar Akuntansi
+1115,Siswa116,TGS06,13,69,58,3286,10,26,Neraca Saldo
+1095,Siswa096,TGS03,70,5,86,2632,7,21,Klasifikasi Akun
+1100,Siswa101,TGS02,67,84,70,3849,5,24,Bukti Transaksi
+1112,Siswa113,TGS08,51,85,66,2234,5,4,Laporan Keuangan
+1025,Siswa026,TGS02,17,80,49,4257,7,18,Bukti Transaksi
+1349,Siswa350,TGS04,46,6,12,2007,8,8,Jurnal Umum
+1473,Siswa474,TGS07,54,31,71,4238,7,26,Penyesuaian (AJP)
+1152,Siswa153,TGS08,15,92,60,4133,10,10,Laporan Keuangan
+1254,Siswa255,TGS01,17,98,81,2276,9,30,Persamaan Dasar Akuntansi
+1460,Siswa461,TGS03,82,81,33,3757,2,0,Klasifikasi Akun
+1393,Siswa394,TGS07,23,34,24,3331,9,18,Penyesuaian (AJP)
+1260,Siswa261,TGS02,6,36,74,2395,2,19,Bukti Transaksi
+1262,Siswa263,TGS04,74,34,4,2440,8,1,Jurnal Umum
+1404,Siswa405,TGS07,15,58,64,3594,1,27,Penyesuaian (AJP)
+1329,Siswa330,TGS06,12,79,12,2927,2,26,Neraca Saldo
+1350,Siswa351,TGS03,19,28,9,2791,7,6,Klasifikasi Akun
+1016,Siswa017,TGS02,67,20,23,2503,10,18,Bukti Transaksi
+1132,Siswa133,TGS07,41,29,25,3496,9,2,Penyesuaian (AJP)
+1461,Siswa462,TGS01,71,87,17,4028,3,8,Persamaan Dasar Akuntansi
+1293,Siswa294,TGS01,4,34,80,3742,10,0,Persamaan Dasar Akuntansi
+1402,Siswa403,TGS04,55,83,11,1958,5,10,Jurnal Umum
+1315,Siswa316,TGS06,11,90,91,2705,1,0,Neraca Saldo
+1031,Siswa032,TGS01,73,17,38,2317,6,3,Persamaan Dasar Akuntansi
+1026,Siswa027,TGS04,49,51,24,1831,10,6,Jurnal Umum
+1228,Siswa229,TGS01,41,52,44,2832,1,24,Persamaan Dasar Akuntansi
+1204,Siswa205,TGS06,37,58,81,4322,4,24,Neraca Saldo
+1044,Siswa045,TGS02,100,95,14,2603,10,7,Bukti Transaksi
+1094,Siswa095,TGS02,25,43,94,2877,10,25,Bukti Transaksi
+1309,Siswa310,TGS04,64,95,25,3893,4,14,Jurnal Umum
+1094,Siswa095,TGS01,14,15,72,4030,8,14,Persamaan Dasar Akuntansi
+1252,Siswa253,TGS05,84,67,34,2425,5,18,Buku Besar
+1258,Siswa259,TGS04,34,77,39,2342,6,6,Jurnal Umum
+1029,Siswa030,TGS03,84,68,86,3750,8,15,Klasifikasi Akun
+1274,Siswa275,TGS07,9,32,33,4328,8,8,Penyesuaian (AJP)
+1123,Siswa124,TGS06,82,51,18,3994,10,7,Neraca Saldo
+1216,Siswa217,TGS08,75,1,61,3436,4,28,Laporan Keuangan
+1308,Siswa309,TGS02,43,91,4,2455,6,13,Bukti Transaksi
+1300,Siswa301,TGS07,11,80,62,1852,1,23,Penyesuaian (AJP)
+1073,Siswa074,TGS04,94,38,72,2620,10,6,Jurnal Umum
+1235,Siswa236,TGS07,60,55,87,3973,7,10,Penyesuaian (AJP)
+1281,Siswa282,TGS08,8,66,88,4325,6,30,Laporan Keuangan
+1194,Siswa195,TGS04,53,39,13,3293,6,1,Jurnal Umum
+1298,Siswa299,TGS06,84,21,10,1965,2,13,Neraca Saldo
+1372,Siswa373,TGS07,93,80,83,3477,9,30,Penyesuaian (AJP)
+1492,Siswa493,TGS06,78,19,81,3915,2,19,Neraca Saldo
+1128,Siswa129,TGS04,5,2,100,2999,3,2,Jurnal Umum
+1078,Siswa079,TGS07,34,12,26,3334,10,19,Penyesuaian (AJP)
+1421,Siswa422,TGS04,11,41,13,4291,10,5,Jurnal Umum
+1443,Siswa444,TGS03,55,93,33,2918,1,13,Klasifikasi Akun
+1185,Siswa186,TGS03,35,79,5,1939,10,3,Klasifikasi Akun
+1059,Siswa060,TGS08,23,29,32,3435,2,14,Laporan Keuangan
+1042,Siswa043,TGS03,61,18,4,3142,5,15,Klasifikasi Akun
+1028,Siswa029,TGS01,75,86,9,4338,8,21,Persamaan Dasar Akuntansi
+1109,Siswa110,TGS06,56,9,1,2899,4,3,Neraca Saldo
+1398,Siswa399,TGS04,31,14,49,4464,3,17,Jurnal Umum
+1037,Siswa038,TGS02,43,40,56,2533,4,0,Bukti Transaksi
+1251,Siswa252,TGS07,33,75,49,4210,6,12,Penyesuaian (AJP)
+1011,Siswa012,TGS01,4,93,39,2668,4,6,Persamaan Dasar Akuntansi
+1313,Siswa314,TGS02,39,1,18,4126,3,20,Bukti Transaksi
+1457,Siswa458,TGS01,74,49,97,4271,2,0,Persamaan Dasar Akuntansi
+1485,Siswa486,TGS01,0,12,57,3921,4,6,Persamaan Dasar Akuntansi
+1487,Siswa488,TGS02,59,90,25,1914,2,20,Bukti Transaksi
+1231,Siswa232,TGS03,70,92,17,4402,3,16,Klasifikasi Akun
+1453,Siswa454,TGS04,31,26,56,4187,1,13,Jurnal Umum
+1344,Siswa345,TGS07,12,47,55,3914,4,14,Penyesuaian (AJP)
+1352,Siswa353,TGS05,43,24,26,2738,7,18,Buku Besar
+1325,Siswa326,TGS02,97,29,86,2274,5,4,Bukti Transaksi
+1130,Siswa131,TGS07,34,20,31,3536,6,1,Penyesuaian (AJP)
+1219,Siswa220,TGS08,40,40,66,2842,2,8,Laporan Keuangan
+1164,Siswa165,TGS08,42,96,79,2533,9,26,Laporan Keuangan
+1449,Siswa450,TGS06,72,43,57,2401,6,17,Neraca Saldo
+1452,Siswa453,TGS06,7,48,7,3078,1,14,Neraca Saldo
+1474,Siswa475,TGS08,73,58,24,2895,9,6,Laporan Keuangan
+1072,Siswa073,TGS05,99,31,66,3506,5,9,Buku Besar
+1422,Siswa423,TGS05,5,50,38,3230,6,23,Buku Besar
+1012,Siswa013,TGS06,51,49,63,2971,1,8,Neraca Saldo
+1256,Siswa257,TGS02,79,63,10,3454,6,8,Bukti Transaksi
+1110,Siswa111,TGS08,42,80,24,2867,8,7,Laporan Keuangan
+1441,Siswa442,TGS08,17,30,44,3041,8,19,Laporan Keuangan
+1318,Siswa319,TGS01,24,53,87,3069,3,19,Persamaan Dasar Akuntansi
+1038,Siswa039,TGS01,81,4,40,2941,7,2,Persamaan Dasar Akuntansi
+1346,Siswa347,TGS07,33,44,29,3515,9,11,Penyesuaian (AJP)
+1287,Siswa288,TGS08,56,61,59,3654,6,20,Laporan Keuangan
+1362,Siswa363,TGS07,37,98,83,3818,1,9,Penyesuaian (AJP)
+1496,Siswa497,TGS07,78,20,76,4177,8,3,Penyesuaian (AJP)
+1055,Siswa056,TGS01,2,56,96,2293,9,11,Persamaan Dasar Akuntansi
+1216,Siswa217,TGS03,90,67,36,1909,2,0,Klasifikasi Akun
+1037,Siswa038,TGS06,43,39,72,2502,7,13,Neraca Saldo
+1008,Siswa009,TGS06,54,13,13,4106,9,10,Neraca Saldo
+1468,Siswa469,TGS06,71,28,67,2600,5,15,Neraca Saldo
+1353,Siswa354,TGS06,3,47,21,3308,5,3,Neraca Saldo
+1090,Siswa091,TGS08,13,36,90,3219,6,1,Laporan Keuangan
+1235,Siswa236,TGS08,39,13,7,3393,4,8,Laporan Keuangan
+1106,Siswa107,TGS04,80,79,40,4497,5,24,Jurnal Umum
+1378,Siswa379,TGS05,21,100,81,3680,1,7,Buku Besar
+1378,Siswa379,TGS03,0,81,64,3577,1,22,Klasifikasi Akun
+1173,Siswa174,TGS03,78,40,61,4197,9,28,Klasifikasi Akun
+1321,Siswa322,TGS02,40,3,9,2573,6,19,Bukti Transaksi
+1094,Siswa095,TGS03,48,67,63,3290,9,30,Klasifikasi Akun
+1119,Siswa120,TGS03,22,5,67,3347,2,17,Klasifikasi Akun
+1088,Siswa089,TGS06,81,66,66,3232,7,11,Neraca Saldo
+1256,Siswa257,TGS01,3,22,12,4360,1,13,Persamaan Dasar Akuntansi
+1428,Siswa429,TGS01,51,94,72,3789,5,8,Persamaan Dasar Akuntansi
+1313,Siswa314,TGS01,24,62,83,2552,10,1,Persamaan Dasar Akuntansi
+1138,Siswa139,TGS04,80,7,66,4238,1,27,Jurnal Umum
+1073,Siswa074,TGS05,56,88,67,2173,8,2,Buku Besar
+1061,Siswa062,TGS07,30,60,18,1908,5,21,Penyesuaian (AJP)
+1091,Siswa092,TGS03,2,29,99,2319,7,18,Klasifikasi Akun
+1452,Siswa453,TGS02,15,49,46,2078,9,6,Bukti Transaksi
+1064,Siswa065,TGS02,63,26,43,2406,10,10,Bukti Transaksi
+1091,Siswa092,TGS06,20,85,12,4303,6,16,Neraca Saldo
+1067,Siswa068,TGS06,32,44,11,2837,8,8,Neraca Saldo
+1454,Siswa455,TGS01,86,40,19,2835,2,10,Persamaan Dasar Akuntansi
+1291,Siswa292,TGS08,77,29,96,3587,4,13,Laporan Keuangan
+1272,Siswa273,TGS08,41,71,25,2626,7,9,Laporan Keuangan
+1159,Siswa160,TGS01,83,26,90,2557,6,23,Persamaan Dasar Akuntansi
+1193,Siswa194,TGS03,26,72,82,3622,6,18,Klasifikasi Akun
+1055,Siswa056,TGS01,40,94,57,3093,8,4,Persamaan Dasar Akuntansi
+1289,Siswa290,TGS05,22,5,92,2180,1,7,Buku Besar
+1096,Siswa097,TGS08,28,76,36,2179,5,30,Laporan Keuangan
+1339,Siswa340,TGS08,37,34,75,2898,10,27,Laporan Keuangan
+1072,Siswa073,TGS01,93,80,33,4469,2,7,Persamaan Dasar Akuntansi
+1327,Siswa328,TGS02,50,10,37,1849,9,20,Bukti Transaksi
+1251,Siswa252,TGS02,87,33,50,2821,1,23,Bukti Transaksi
+1028,Siswa029,TGS04,72,22,19,3328,5,1,Jurnal Umum
+1234,Siswa235,TGS03,64,11,94,2552,4,28,Klasifikasi Akun
+1032,Siswa033,TGS06,72,33,33,4163,8,29,Neraca Saldo
+1196,Siswa197,TGS01,24,12,44,3351,1,12,Persamaan Dasar Akuntansi
+1279,Siswa280,TGS02,57,95,2,2067,2,29,Bukti Transaksi
+1463,Siswa464,TGS03,51,5,40,3506,4,7,Klasifikasi Akun
+1343,Siswa344,TGS07,38,70,0,4005,8,20,Penyesuaian (AJP)
+1120,Siswa121,TGS08,63,58,40,4353,9,16,Laporan Keuangan
+1420,Siswa421,TGS02,69,22,29,4464,1,1,Bukti Transaksi
+1321,Siswa322,TGS07,68,47,66,3194,7,24,Penyesuaian (AJP)
+1364,Siswa365,TGS07,78,49,77,3926,10,3,Penyesuaian (AJP)
+1130,Siswa131,TGS04,66,99,16,3918,6,6,Jurnal Umum
+1220,Siswa221,TGS03,18,15,100,2332,7,18,Klasifikasi Akun
+1477,Siswa478,TGS03,92,80,38,2342,4,20,Klasifikasi Akun
+1277,Siswa278,TGS07,83,94,42,3597,6,20,Penyesuaian (AJP)
+1192,Siswa193,TGS04,0,64,58,4312,8,4,Jurnal Umum
+1335,Siswa336,TGS04,33,66,92,2078,8,25,Jurnal Umum
+1123,Siswa124,TGS08,74,43,22,3370,10,30,Laporan Keuangan
+1331,Siswa332,TGS06,17,60,20,2329,6,5,Neraca Saldo
+1195,Siswa196,TGS08,23,88,51,3108,7,7,Laporan Keuangan
+1361,Siswa362,TGS07,44,21,91,3350,3,23,Penyesuaian (AJP)
+1447,Siswa448,TGS01,2,21,31,3127,4,20,Persamaan Dasar Akuntansi
+1222,Siswa223,TGS02,33,31,57,4092,1,7,Bukti Transaksi
+1067,Siswa068,TGS06,27,0,64,2157,9,23,Neraca Saldo
+1186,Siswa187,TGS08,25,70,43,1811,5,27,Laporan Keuangan
+1361,Siswa362,TGS06,43,17,77,4444,3,22,Neraca Saldo
+1373,Siswa374,TGS06,46,80,29,2880,6,14,Neraca Saldo
+1399,Siswa400,TGS05,43,69,6,2252,8,6,Buku Besar
+1153,Siswa154,TGS01,100,72,80,2966,3,12,Persamaan Dasar Akuntansi
+1492,Siswa493,TGS01,52,22,59,4108,3,21,Persamaan Dasar Akuntansi
+1192,Siswa193,TGS01,42,9,100,3688,3,4,Persamaan Dasar Akuntansi
+1155,Siswa156,TGS03,91,8,33,1993,8,23,Klasifikasi Akun
+1360,Siswa361,TGS06,18,6,85,3138,10,20,Neraca Saldo
+1048,Siswa049,TGS08,68,60,31,3737,6,8,Laporan Keuangan
+1389,Siswa390,TGS06,43,22,28,4055,10,5,Neraca Saldo
+1396,Siswa397,TGS06,61,26,13,3292,6,24,Neraca Saldo
+1036,Siswa037,TGS04,12,15,26,4147,5,8,Jurnal Umum
+1386,Siswa387,TGS03,83,28,67,4039,2,19,Klasifikasi Akun
+1160,Siswa161,TGS04,19,97,25,3345,7,28,Jurnal Umum
+1289,Siswa290,TGS06,61,75,46,3123,3,16,Neraca Saldo
+1407,Siswa408,TGS07,61,51,8,3828,10,4,Penyesuaian (AJP)
+1046,Siswa047,TGS04,40,18,46,3154,9,9,Jurnal Umum
+1315,Siswa316,TGS03,86,61,86,3096,7,12,Klasifikasi Akun
+1385,Siswa386,TGS05,21,75,21,3692,2,10,Buku Besar
+1412,Siswa413,TGS02,35,21,63,2033,8,20,Bukti Transaksi
+1267,Siswa268,TGS05,3,86,61,3234,5,0,Buku Besar
+1213,Siswa214,TGS02,68,30,21,4102,5,26,Bukti Transaksi
+1431,Siswa432,TGS02,78,96,51,3917,10,14,Bukti Transaksi
+1428,Siswa429,TGS03,56,21,92,2958,9,25,Klasifikasi Akun
+1427,Siswa428,TGS03,41,1,8,2499,3,1,Klasifikasi Akun
+1074,Siswa075,TGS05,55,84,85,2804,6,27,Buku Besar
+1256,Siswa257,TGS01,91,35,97,4002,6,15,Persamaan Dasar Akuntansi
+1444,Siswa445,TGS01,60,83,65,2008,6,1,Persamaan Dasar Akuntansi
+1330,Siswa331,TGS06,20,39,13,3694,9,1,Neraca Saldo
+1018,Siswa019,TGS07,68,74,68,3277,2,8,Penyesuaian (AJP)
+1420,Siswa421,TGS03,87,10,88,3797,5,0,Klasifikasi Akun
+1434,Siswa435,TGS06,8,8,27,1905,10,20,Neraca Saldo
+1096,Siswa097,TGS03,71,42,88,2156,2,1,Klasifikasi Akun
+1143,Siswa144,TGS08,79,81,16,3724,3,25,Laporan Keuangan
+1238,Siswa239,TGS04,21,45,5,3209,6,15,Jurnal Umum
+1212,Siswa213,TGS02,53,58,4,3364,4,17,Bukti Transaksi
+1001,Siswa002,TGS01,86,3,60,2651,4,6,Persamaan Dasar Akuntansi
+1137,Siswa138,TGS06,13,66,34,2803,6,20,Neraca Saldo
+1461,Siswa462,TGS06,45,30,99,4499,9,27,Neraca Saldo
+1339,Siswa340,TGS03,79,51,51,3166,8,15,Klasifikasi Akun
+1258,Siswa259,TGS02,5,66,83,1980,5,22,Bukti Transaksi
+1143,Siswa144,TGS04,29,40,91,2447,4,30,Jurnal Umum
+1257,Siswa258,TGS01,52,5,30,2358,6,9,Persamaan Dasar Akuntansi
+1175,Siswa176,TGS04,36,71,12,3270,6,15,Jurnal Umum
+1445,Siswa446,TGS01,56,5,86,2862,8,10,Persamaan Dasar Akuntansi
+1427,Siswa428,TGS03,45,21,71,2693,7,8,Klasifikasi Akun
+1122,Siswa123,TGS08,78,7,83,3327,8,22,Laporan Keuangan
+1119,Siswa120,TGS07,19,92,76,4069,7,24,Penyesuaian (AJP)
+1338,Siswa339,TGS05,25,61,93,1878,6,4,Buku Besar
+1142,Siswa143,TGS03,37,59,66,2623,6,28,Klasifikasi Akun
+1292,Siswa293,TGS08,89,86,70,4094,6,10,Laporan Keuangan
+1109,Siswa110,TGS07,36,2,72,2127,4,13,Penyesuaian (AJP)
+1478,Siswa479,TGS08,39,9,0,3348,3,30,Laporan Keuangan
+1261,Siswa262,TGS06,100,63,90,4472,1,26,Neraca Saldo
+1205,Siswa206,TGS04,27,100,2,4432,10,11,Jurnal Umum
+1322,Siswa323,TGS04,38,70,67,4179,9,30,Jurnal Umum
+1269,Siswa270,TGS07,44,93,62,2023,5,3,Penyesuaian (AJP)
+1012,Siswa013,TGS02,75,55,31,3922,3,7,Bukti Transaksi
+1396,Siswa397,TGS07,63,56,24,2107,6,16,Penyesuaian (AJP)
+1065,Siswa066,TGS02,65,88,38,2154,7,0,Bukti Transaksi
+1011,Siswa012,TGS06,54,25,76,2488,3,24,Neraca Saldo
+1037,Siswa038,TGS01,45,5,62,2101,5,2,Persamaan Dasar Akuntansi
+1072,Siswa073,TGS08,63,45,71,2991,3,24,Laporan Keuangan
+1422,Siswa423,TGS03,44,59,12,4036,4,8,Klasifikasi Akun
+1072,Siswa073,TGS04,96,3,62,2094,8,7,Jurnal Umum
+1220,Siswa221,TGS03,68,57,54,3158,5,18,Klasifikasi Akun
+1185,Siswa186,TGS04,7,15,82,2438,5,28,Jurnal Umum
+1292,Siswa293,TGS02,1,78,20,2493,2,6,Bukti Transaksi
+1084,Siswa085,TGS07,36,62,2,3340,9,4,Penyesuaian (AJP)
+1239,Siswa240,TGS03,51,11,56,1895,6,20,Klasifikasi Akun
+1206,Siswa207,TGS02,57,10,64,2002,7,11,Bukti Transaksi
+1232,Siswa233,TGS08,24,82,52,3329,5,30,Laporan Keuangan
+1403,Siswa404,TGS05,29,95,43,3850,6,30,Buku Besar
+1206,Siswa207,TGS06,87,92,92,2158,2,13,Neraca Saldo
+1173,Siswa174,TGS02,37,32,4,4282,4,10,Bukti Transaksi
+1280,Siswa281,TGS08,60,22,40,1909,9,29,Laporan Keuangan
+1026,Siswa027,TGS03,74,38,47,2408,10,15,Klasifikasi Akun
+1272,Siswa273,TGS03,37,15,99,2011,3,28,Klasifikasi Akun
+1162,Siswa163,TGS06,50,54,71,3829,9,22,Neraca Saldo
+1415,Siswa416,TGS06,10,2,50,3899,3,30,Neraca Saldo
+1464,Siswa465,TGS05,40,51,49,3685,8,6,Buku Besar
+1013,Siswa014,TGS01,28,10,79,2135,6,20,Persamaan Dasar Akuntansi
+1154,Siswa155,TGS08,70,6,29,4281,5,13,Laporan Keuangan
+1309,Siswa310,TGS05,66,77,77,2128,8,13,Buku Besar
+1482,Siswa483,TGS07,36,7,86,2564,2,0,Penyesuaian (AJP)
+1220,Siswa221,TGS06,39,61,60,1875,2,6,Neraca Saldo
+1413,Siswa414,TGS05,79,57,97,3491,1,0,Buku Besar
+1225,Siswa226,TGS06,95,84,59,3636,1,30,Neraca Saldo
+1167,Siswa168,TGS05,70,90,50,2397,3,23,Buku Besar
+1139,Siswa140,TGS02,57,74,38,4157,4,10,Bukti Transaksi
+1230,Siswa231,TGS05,61,23,53,2673,4,8,Buku Besar
+1321,Siswa322,TGS02,17,16,7,3126,2,19,Bukti Transaksi
+1001,Siswa002,TGS05,56,65,88,4207,4,13,Buku Besar
+1066,Siswa067,TGS03,3,68,55,3139,8,17,Klasifikasi Akun
+1107,Siswa108,TGS05,87,1,73,2886,9,12,Buku Besar
+1250,Siswa251,TGS05,29,7,38,2318,5,11,Buku Besar
+1433,Siswa434,TGS03,24,18,4,3944,6,25,Klasifikasi Akun
+1397,Siswa398,TGS02,26,28,99,2205,9,28,Bukti Transaksi
+1152,Siswa153,TGS05,72,25,12,3236,1,15,Buku Besar
+1411,Siswa412,TGS01,43,38,3,2014,1,11,Persamaan Dasar Akuntansi
+1197,Siswa198,TGS03,35,51,32,2963,1,8,Klasifikasi Akun
+1135,Siswa136,TGS06,77,90,1,2114,5,27,Neraca Saldo
+1241,Siswa242,TGS08,37,98,36,1872,7,28,Laporan Keuangan
+1150,Siswa151,TGS07,74,27,13,2694,9,19,Penyesuaian (AJP)
+1054,Siswa055,TGS05,56,47,88,3156,2,25,Buku Besar
+1379,Siswa380,TGS07,2,22,80,3616,4,15,Penyesuaian (AJP)
+1143,Siswa144,TGS04,64,55,17,2845,6,19,Jurnal Umum
+1178,Siswa179,TGS07,37,70,9,4215,6,18,Penyesuaian (AJP)
+1320,Siswa321,TGS07,79,39,61,2307,7,6,Penyesuaian (AJP)
+1196,Siswa197,TGS03,96,66,87,3717,7,23,Klasifikasi Akun
+1373,Siswa374,TGS07,11,99,79,2842,2,22,Penyesuaian (AJP)
+1075,Siswa076,TGS03,67,1,18,2261,8,26,Klasifikasi Akun
+1136,Siswa137,TGS02,92,25,20,2181,5,20,Bukti Transaksi
+1147,Siswa148,TGS04,29,71,26,4265,7,25,Jurnal Umum
+1328,Siswa329,TGS01,33,56,60,4042,7,8,Persamaan Dasar Akuntansi
+1028,Siswa029,TGS05,61,16,9,4270,1,8,Buku Besar
+1133,Siswa134,TGS01,17,1,87,1935,2,27,Persamaan Dasar Akuntansi
+1371,Siswa372,TGS08,26,82,21,2797,8,1,Laporan Keuangan
+1066,Siswa067,TGS05,73,36,50,2568,1,16,Buku Besar
+1387,Siswa388,TGS03,73,49,64,2127,7,24,Klasifikasi Akun
+1498,Siswa499,TGS02,49,50,19,1959,8,29,Bukti Transaksi
+1408,Siswa409,TGS03,68,43,0,3197,3,13,Klasifikasi Akun
+1139,Siswa140,TGS06,11,68,91,4037,7,4,Neraca Saldo
+1024,Siswa025,TGS03,13,40,44,3294,8,6,Klasifikasi Akun
+1400,Siswa401,TGS02,15,41,89,3677,5,11,Bukti Transaksi
+1025,Siswa026,TGS07,40,87,56,4064,10,23,Penyesuaian (AJP)
+1208,Siswa209,TGS08,100,7,56,2187,9,29,Laporan Keuangan
+1248,Siswa249,TGS08,21,9,57,2044,2,30,Laporan Keuangan
+1383,Siswa384,TGS05,63,99,94,4369,2,17,Buku Besar
+1168,Siswa169,TGS05,45,0,3,2378,5,27,Buku Besar
+1205,Siswa206,TGS04,19,15,11,3922,7,30,Jurnal Umum
+1449,Siswa450,TGS04,49,23,2,2504,5,13,Jurnal Umum
+1165,Siswa166,TGS05,22,70,27,1857,1,8,Buku Besar
+1102,Siswa103,TGS07,81,71,55,2798,10,21,Penyesuaian (AJP)
+1394,Siswa395,TGS05,40,6,93,2343,2,29,Buku Besar
+1198,Siswa199,TGS03,60,18,76,3324,8,3,Klasifikasi Akun
+1141,Siswa142,TGS06,53,72,91,2289,10,27,Neraca Saldo
+1003,Siswa004,TGS03,0,87,1,2842,8,17,Klasifikasi Akun
+1108,Siswa109,TGS05,34,43,42,2610,5,19,Buku Besar
+1314,Siswa315,TGS05,54,67,53,3839,5,8,Buku Besar
+1296,Siswa297,TGS04,94,1,78,2154,3,18,Jurnal Umum
+1149,Siswa150,TGS06,79,36,45,2430,2,15,Neraca Saldo
+1110,Siswa111,TGS08,22,0,28,1905,1,5,Laporan Keuangan
+1079,Siswa080,TGS02,99,8,14,1998,10,21,Bukti Transaksi
+1125,Siswa126,TGS02,84,30,83,4104,9,7,Bukti Transaksi
+1177,Siswa178,TGS01,62,69,84,3878,9,26,Persamaan Dasar Akuntansi
+1150,Siswa151,TGS03,9,63,4,4468,7,14,Klasifikasi Akun
+1263,Siswa264,TGS07,5,68,42,3389,2,20,Penyesuaian (AJP)
+1363,Siswa364,TGS04,24,66,89,1962,3,4,Jurnal Umum
+1424,Siswa425,TGS03,78,25,3,3439,5,20,Klasifikasi Akun
+1461,Siswa462,TGS07,72,8,58,3608,3,14,Penyesuaian (AJP)
+1209,Siswa210,TGS06,93,49,23,4375,1,10,Neraca Saldo
+1022,Siswa023,TGS08,73,84,61,2703,3,24,Laporan Keuangan
+1095,Siswa096,TGS08,8,27,47,4353,4,19,Laporan Keuangan
+1113,Siswa114,TGS04,59,98,7,3006,9,29,Jurnal Umum
+1346,Siswa347,TGS01,94,79,13,3883,3,30,Persamaan Dasar Akuntansi
+1478,Siswa479,TGS02,72,81,63,2712,8,1,Bukti Transaksi
+1415,Siswa416,TGS03,56,31,11,4419,9,17,Klasifikasi Akun
+1100,Siswa101,TGS08,52,82,80,2073,4,15,Laporan Keuangan
+1219,Siswa220,TGS03,66,51,23,1957,5,15,Klasifikasi Akun
+1115,Siswa116,TGS07,77,86,45,1828,8,0,Penyesuaian (AJP)
+1261,Siswa262,TGS05,4,73,100,2210,7,3,Buku Besar
+1231,Siswa232,TGS07,78,74,31,2554,9,3,Penyesuaian (AJP)
+1096,Siswa097,TGS03,54,45,44,3210,1,27,Klasifikasi Akun
+1023,Siswa024,TGS02,90,98,89,3565,3,13,Bukti Transaksi
+1240,Siswa241,TGS03,70,8,10,3604,3,8,Klasifikasi Akun
+1064,Siswa065,TGS07,62,85,34,3554,6,26,Penyesuaian (AJP)
+1087,Siswa088,TGS01,26,33,88,4309,6,9,Persamaan Dasar Akuntansi
+1485,Siswa486,TGS08,42,1,92,2072,8,22,Laporan Keuangan
+1170,Siswa171,TGS08,72,84,24,3045,7,9,Laporan Keuangan
+1072,Siswa073,TGS01,66,35,14,3003,4,8,Persamaan Dasar Akuntansi
+1144,Siswa145,TGS02,13,92,24,2777,2,15,Bukti Transaksi
+1086,Siswa087,TGS08,69,5,45,2613,4,7,Laporan Keuangan
+1223,Siswa224,TGS02,24,12,16,4355,5,16,Bukti Transaksi
+1463,Siswa464,TGS02,86,69,82,2665,5,28,Bukti Transaksi
+1173,Siswa174,TGS05,79,35,83,3326,5,2,Buku Besar
+1195,Siswa196,TGS08,41,79,71,2980,6,3,Laporan Keuangan
+1265,Siswa266,TGS01,25,45,74,3607,5,3,Persamaan Dasar Akuntansi
+1361,Siswa362,TGS06,35,73,9,2751,5,2,Neraca Saldo
+1383,Siswa384,TGS03,47,33,55,4187,2,3,Klasifikasi Akun
+1166,Siswa167,TGS03,9,19,41,3491,1,26,Klasifikasi Akun
+1393,Siswa394,TGS04,98,1,65,2484,4,18,Jurnal Umum
+1102,Siswa103,TGS04,56,78,57,3218,6,29,Jurnal Umum
+1394,Siswa395,TGS05,74,16,18,2920,2,2,Buku Besar
+1446,Siswa447,TGS02,45,96,83,3391,3,12,Bukti Transaksi
+1384,Siswa385,TGS02,24,53,12,4422,4,30,Bukti Transaksi
+1404,Siswa405,TGS08,31,84,50,2402,9,28,Laporan Keuangan
+1219,Siswa220,TGS07,66,37,36,2940,6,14,Penyesuaian (AJP)
+1189,Siswa190,TGS03,70,99,26,3087,4,0,Klasifikasi Akun
+1276,Siswa277,TGS06,91,66,24,2156,6,12,Neraca Saldo
+1431,Siswa432,TGS03,15,98,33,2451,10,12,Klasifikasi Akun
+1012,Siswa013,TGS02,4,55,47,3860,6,6,Bukti Transaksi
+1143,Siswa144,TGS07,6,43,86,2203,4,26,Penyesuaian (AJP)
+1274,Siswa275,TGS05,73,35,59,4226,3,7,Buku Besar
+1094,Siswa095,TGS03,12,34,13,3073,8,11,Klasifikasi Akun
+1462,Siswa463,TGS02,99,12,87,3600,4,10,Bukti Transaksi
+1075,Siswa076,TGS03,51,68,79,1885,7,29,Klasifikasi Akun
+1469,Siswa470,TGS06,94,67,32,2885,5,7,Neraca Saldo
+1037,Siswa038,TGS04,75,10,65,3799,6,2,Jurnal Umum
+1374,Siswa375,TGS05,26,32,40,3054,8,8,Buku Besar
+1227,Siswa228,TGS08,88,18,4,2903,4,27,Laporan Keuangan
+1498,Siswa499,TGS03,82,0,16,1948,8,2,Klasifikasi Akun
+1310,Siswa311,TGS07,2,62,98,3048,9,2,Penyesuaian (AJP)
+1420,Siswa421,TGS01,89,42,43,4253,4,2,Persamaan Dasar Akuntansi
+1352,Siswa353,TGS05,59,93,1,4087,10,18,Buku Besar
+1003,Siswa004,TGS05,66,67,82,3267,6,11,Buku Besar
+1158,Siswa159,TGS02,34,85,89,4485,5,16,Bukti Transaksi
+1170,Siswa171,TGS07,52,44,30,2033,3,15,Penyesuaian (AJP)
+1065,Siswa066,TGS04,84,46,62,1958,6,6,Jurnal Umum
+1052,Siswa053,TGS04,93,66,8,2041,1,3,Jurnal Umum
+1061,Siswa062,TGS05,68,42,18,4086,5,2,Buku Besar
+1060,Siswa061,TGS03,78,62,27,3244,3,27,Klasifikasi Akun
+1475,Siswa476,TGS04,9,86,55,4320,9,21,Jurnal Umum
+1393,Siswa394,TGS05,18,35,43,2013,9,22,Buku Besar
+1153,Siswa154,TGS08,89,45,74,4259,4,15,Laporan Keuangan
+1348,Siswa349,TGS06,96,4,86,4236,2,1,Neraca Saldo
+1168,Siswa169,TGS05,54,8,2,3285,3,10,Buku Besar
+1370,Siswa371,TGS08,89,90,84,3961,5,10,Laporan Keuangan
+1243,Siswa244,TGS06,13,24,33,4349,10,27,Neraca Saldo
+1063,Siswa064,TGS05,44,15,29,1929,8,21,Buku Besar
+1314,Siswa315,TGS02,13,64,38,3294,4,15,Bukti Transaksi
+1492,Siswa493,TGS03,26,87,51,4306,1,24,Klasifikasi Akun
+1041,Siswa042,TGS07,99,71,59,3430,9,19,Penyesuaian (AJP)
+1259,Siswa260,TGS03,26,55,49,3631,6,10,Klasifikasi Akun
+1176,Siswa177,TGS03,88,63,54,3924,9,28,Klasifikasi Akun
+1278,Siswa279,TGS05,75,30,47,1945,5,2,Buku Besar
+1048,Siswa049,TGS06,9,92,89,4230,4,12,Neraca Saldo
+1162,Siswa163,TGS03,46,98,24,2510,7,18,Klasifikasi Akun
+1284,Siswa285,TGS05,80,49,46,3296,3,27,Buku Besar
+1301,Siswa302,TGS02,62,93,27,2714,6,15,Bukti Transaksi
+1222,Siswa223,TGS08,74,94,22,3306,3,0,Laporan Keuangan
+1012,Siswa013,TGS06,6,66,12,3560,6,17,Neraca Saldo
+1219,Siswa220,TGS05,59,53,51,3669,5,25,Buku Besar
+1151,Siswa152,TGS08,49,55,8,4296,5,4,Laporan Keuangan
+1326,Siswa327,TGS08,35,39,58,2681,10,28,Laporan Keuangan
+1165,Siswa166,TGS03,92,8,74,2004,4,1,Klasifikasi Akun
+1142,Siswa143,TGS07,35,90,19,2428,1,5,Penyesuaian (AJP)
+1166,Siswa167,TGS04,11,2,43,3338,1,24,Jurnal Umum
+1139,Siswa140,TGS01,21,81,83,2984,1,2,Persamaan Dasar Akuntansi
+1242,Siswa243,TGS07,53,55,83,3040,5,30,Penyesuaian (AJP)
+1376,Siswa377,TGS01,17,76,12,3033,3,12,Persamaan Dasar Akuntansi
+1255,Siswa256,TGS04,1,75,49,3376,1,28,Jurnal Umum
+1025,Siswa026,TGS06,36,96,44,3110,7,3,Neraca Saldo
+1408,Siswa409,TGS03,14,56,95,3035,6,10,Klasifikasi Akun
+1359,Siswa360,TGS07,63,78,35,4308,4,30,Penyesuaian (AJP)
+1452,Siswa453,TGS05,74,71,6,2253,2,11,Buku Besar
+1371,Siswa372,TGS04,46,44,94,4375,1,18,Jurnal Umum
+1303,Siswa304,TGS04,25,28,73,3471,10,28,Jurnal Umum
+1246,Siswa247,TGS07,97,25,76,4324,10,9,Penyesuaian (AJP)
+1104,Siswa105,TGS04,48,2,35,2312,3,17,Jurnal Umum
+1005,Siswa006,TGS07,56,8,19,2258,6,23,Penyesuaian (AJP)
+1239,Siswa240,TGS02,75,92,1,1856,3,28,Bukti Transaksi
+1421,Siswa422,TGS03,53,97,15,2919,1,6,Klasifikasi Akun
+1069,Siswa070,TGS06,77,55,30,3798,4,26,Neraca Saldo
+1448,Siswa449,TGS06,72,71,15,3413,6,5,Neraca Saldo
+1099,Siswa100,TGS04,82,88,50,3906,4,2,Jurnal Umum
+1091,Siswa092,TGS03,75,52,54,4100,5,28,Klasifikasi Akun
+1379,Siswa380,TGS03,33,85,61,2759,7,3,Klasifikasi Akun
+1163,Siswa164,TGS03,23,12,19,2877,10,24,Klasifikasi Akun
+1024,Siswa025,TGS05,90,3,79,2391,1,2,Buku Besar
+1091,Siswa092,TGS01,80,32,2,2639,8,10,Persamaan Dasar Akuntansi
+1436,Siswa437,TGS08,11,30,58,4014,2,15,Laporan Keuangan
+1034,Siswa035,TGS01,25,15,65,3654,8,17,Persamaan Dasar Akuntansi
+1406,Siswa407,TGS08,79,14,45,3621,9,27,Laporan Keuangan
+1380,Siswa381,TGS02,51,35,99,4061,6,22,Bukti Transaksi
+1483,Siswa484,TGS01,44,100,3,2796,4,16,Persamaan Dasar Akuntansi
+1182,Siswa183,TGS05,87,63,33,4125,6,5,Buku Besar
+1046,Siswa047,TGS04,12,80,95,4475,10,18,Jurnal Umum
+1286,Siswa287,TGS07,14,2,20,2180,9,17,Penyesuaian (AJP)
+1468,Siswa469,TGS06,20,49,38,4245,6,21,Neraca Saldo
+1224,Siswa225,TGS07,93,81,36,2732,2,26,Penyesuaian (AJP)
+1272,Siswa273,TGS06,16,20,58,3138,1,7,Neraca Saldo
+1389,Siswa390,TGS05,24,8,55,3691,5,23,Buku Besar
+1290,Siswa291,TGS08,20,49,46,2514,4,10,Laporan Keuangan
+1128,Siswa129,TGS04,75,91,88,3104,4,8,Jurnal Umum
+1269,Siswa270,TGS02,33,21,93,4366,10,27,Bukti Transaksi
+1489,Siswa490,TGS07,12,23,93,4487,5,10,Penyesuaian (AJP)
+1176,Siswa177,TGS07,73,63,27,2637,8,4,Penyesuaian (AJP)
+1322,Siswa323,TGS05,6,64,47,4026,10,7,Buku Besar
+1208,Siswa209,TGS04,85,2,13,3271,4,9,Jurnal Umum
+1469,Siswa470,TGS03,83,82,44,2339,2,27,Klasifikasi Akun
+1237,Siswa238,TGS05,27,29,80,2267,6,23,Buku Besar
+1204,Siswa205,TGS04,13,13,4,4158,3,27,Jurnal Umum
+1197,Siswa198,TGS01,82,96,17,3545,1,10,Persamaan Dasar Akuntansi
+1218,Siswa219,TGS04,68,30,3,1813,4,14,Jurnal Umum
+1286,Siswa287,TGS05,40,15,87,1922,9,25,Buku Besar
+1373,Siswa374,TGS03,12,28,35,4025,2,4,Klasifikasi Akun
+1329,Siswa330,TGS03,15,72,60,4169,7,23,Klasifikasi Akun
+1222,Siswa223,TGS04,99,49,36,3336,1,29,Jurnal Umum
+1302,Siswa303,TGS05,72,13,48,1944,10,3,Buku Besar
+1446,Siswa447,TGS07,85,40,69,3834,9,26,Penyesuaian (AJP)
+1123,Siswa124,TGS08,28,84,49,4054,7,17,Laporan Keuangan
+1301,Siswa302,TGS06,1,18,24,2701,3,6,Neraca Saldo
+1184,Siswa185,TGS03,69,94,50,2585,1,7,Klasifikasi Akun
+1203,Siswa204,TGS07,67,89,54,2202,6,27,Penyesuaian (AJP)
+1196,Siswa197,TGS01,71,69,56,2116,2,28,Persamaan Dasar Akuntansi
+1172,Siswa173,TGS01,94,51,84,1889,7,1,Persamaan Dasar Akuntansi
+1247,Siswa248,TGS05,95,42,87,4169,8,26,Buku Besar
+1192,Siswa193,TGS08,16,21,25,2409,5,15,Laporan Keuangan
+1322,Siswa323,TGS07,15,90,40,2645,9,4,Penyesuaian (AJP)
+1431,Siswa432,TGS02,27,38,72,3246,4,29,Bukti Transaksi
+1356,Siswa357,TGS01,12,59,74,2154,6,26,Persamaan Dasar Akuntansi
+1294,Siswa295,TGS02,0,81,21,2335,10,0,Bukti Transaksi
+1212,Siswa213,TGS05,92,2,93,2773,2,30,Buku Besar
+1164,Siswa165,TGS02,65,0,37,3222,1,14,Bukti Transaksi
+1282,Siswa283,TGS01,4,46,32,4039,1,5,Persamaan Dasar Akuntansi
+1218,Siswa219,TGS05,92,92,61,3508,1,27,Buku Besar
+1211,Siswa212,TGS05,64,4,39,2031,7,0,Buku Besar
+1454,Siswa455,TGS06,24,57,37,4339,6,0,Neraca Saldo
+1359,Siswa360,TGS06,24,70,20,3218,9,24,Neraca Saldo
+1245,Siswa246,TGS05,89,4,95,2509,3,3,Buku Besar
+1168,Siswa169,TGS04,1,57,10,3434,8,21,Jurnal Umum
+1063,Siswa064,TGS04,60,76,33,2864,6,26,Jurnal Umum
+1062,Siswa063,TGS08,75,22,35,2352,3,7,Laporan Keuangan
+1387,Siswa388,TGS01,67,16,65,2747,6,4,Persamaan Dasar Akuntansi
+1247,Siswa248,TGS08,87,12,43,2220,9,21,Laporan Keuangan
+1497,Siswa498,TGS06,40,88,28,2268,7,18,Neraca Saldo
+1124,Siswa125,TGS02,46,60,100,4050,6,6,Bukti Transaksi
+1346,Siswa347,TGS01,15,100,18,4435,9,22,Persamaan Dasar Akuntansi
+1315,Siswa316,TGS06,16,81,64,1823,4,21,Neraca Saldo
+1336,Siswa337,TGS01,82,97,55,2563,5,24,Persamaan Dasar Akuntansi
+1173,Siswa174,TGS03,89,72,89,1834,4,9,Klasifikasi Akun
+1267,Siswa268,TGS06,97,85,15,4424,2,30,Neraca Saldo
+1129,Siswa130,TGS07,8,71,94,3214,10,6,Penyesuaian (AJP)
+1458,Siswa459,TGS04,8,80,54,1884,7,30,Jurnal Umum
+1425,Siswa426,TGS03,100,31,29,4150,4,30,Klasifikasi Akun
+1141,Siswa142,TGS02,93,69,41,4093,3,19,Bukti Transaksi
+1298,Siswa299,TGS06,81,78,39,2048,3,3,Neraca Saldo
+1013,Siswa014,TGS02,33,15,16,3027,5,12,Bukti Transaksi
+1479,Siswa480,TGS01,18,60,45,2128,10,15,Persamaan Dasar Akuntansi
+1397,Siswa398,TGS06,2,45,56,3799,2,26,Neraca Saldo
+1402,Siswa403,TGS06,81,72,21,3617,5,15,Neraca Saldo
+1400,Siswa401,TGS01,37,57,48,4135,5,2,Persamaan Dasar Akuntansi
+1195,Siswa196,TGS04,46,74,72,4007,8,6,Jurnal Umum
+1319,Siswa320,TGS01,43,61,12,3465,5,19,Persamaan Dasar Akuntansi
+1428,Siswa429,TGS04,39,79,63,3836,4,29,Jurnal Umum
+1100,Siswa101,TGS06,84,71,0,2304,3,14,Neraca Saldo
+1028,Siswa029,TGS07,26,89,43,2082,1,22,Penyesuaian (AJP)
+1020,Siswa021,TGS08,6,26,12,3248,8,23,Laporan Keuangan
+1091,Siswa092,TGS01,54,7,9,3698,5,17,Persamaan Dasar Akuntansi
+1046,Siswa047,TGS05,82,42,51,2549,5,25,Buku Besar
+1208,Siswa209,TGS01,60,23,73,2528,1,19,Persamaan Dasar Akuntansi
+1011,Siswa012,TGS05,42,20,90,4415,9,3,Buku Besar
+1024,Siswa025,TGS02,15,84,47,3108,3,10,Bukti Transaksi
+1282,Siswa283,TGS05,53,61,24,2059,5,3,Buku Besar
+1218,Siswa219,TGS03,88,5,50,2903,8,30,Klasifikasi Akun
+1151,Siswa152,TGS06,4,67,48,2062,2,19,Neraca Saldo
+1059,Siswa060,TGS03,34,57,50,3092,9,6,Klasifikasi Akun
+1145,Siswa146,TGS04,73,31,62,2521,1,16,Jurnal Umum
+1123,Siswa124,TGS01,87,21,8,3537,2,6,Persamaan Dasar Akuntansi
+1477,Siswa478,TGS03,89,2,55,2754,4,22,Klasifikasi Akun
+1133,Siswa134,TGS01,35,100,41,3208,8,7,Persamaan Dasar Akuntansi
+1331,Siswa332,TGS03,72,68,13,2199,7,23,Klasifikasi Akun
+1228,Siswa229,TGS05,93,47,49,3279,1,16,Buku Besar
+1396,Siswa397,TGS06,39,80,17,3210,6,12,Neraca Saldo
+1011,Siswa012,TGS01,47,43,59,2992,2,20,Persamaan Dasar Akuntansi
+1419,Siswa420,TGS07,38,35,94,2455,10,20,Penyesuaian (AJP)
+1239,Siswa240,TGS04,92,82,80,1955,3,5,Jurnal Umum
+1242,Siswa243,TGS04,32,2,98,4313,10,30,Jurnal Umum
+1156,Siswa157,TGS02,57,85,99,4375,10,22,Bukti Transaksi
+1450,Siswa451,TGS05,94,77,36,1877,4,7,Buku Besar
+1332,Siswa333,TGS08,27,35,51,2558,3,26,Laporan Keuangan
+1323,Siswa324,TGS02,71,76,77,4068,7,12,Bukti Transaksi
+1056,Siswa057,TGS06,80,83,62,3603,10,15,Neraca Saldo
+1156,Siswa157,TGS06,63,35,37,3247,3,4,Neraca Saldo
+1394,Siswa395,TGS02,32,86,67,4359,4,20,Bukti Transaksi
+1144,Siswa145,TGS03,39,42,97,4072,4,5,Klasifikasi Akun
+1190,Siswa191,TGS04,48,99,36,3030,4,20,Jurnal Umum
+1197,Siswa198,TGS05,38,34,56,2806,3,14,Buku Besar
+1407,Siswa408,TGS08,76,81,35,1983,7,12,Laporan Keuangan
+1439,Siswa440,TGS05,7,70,88,1973,1,19,Buku Besar
+1362,Siswa363,TGS06,88,85,51,2822,10,2,Neraca Saldo
+1070,Siswa071,TGS02,52,18,49,2561,10,5,Bukti Transaksi
+1369,Siswa370,TGS08,4,23,26,2046,3,2,Laporan Keuangan
+1003,Siswa004,TGS01,97,15,21,1987,1,13,Persamaan Dasar Akuntansi
+1357,Siswa358,TGS07,47,19,73,3262,10,18,Penyesuaian (AJP)
+1232,Siswa233,TGS07,11,17,84,3789,6,25,Penyesuaian (AJP)
+1073,Siswa074,TGS06,38,66,3,2476,1,13,Neraca Saldo
+1398,Siswa399,TGS08,43,97,45,4471,6,17,Laporan Keuangan
+1183,Siswa184,TGS01,15,49,86,3621,5,15,Persamaan Dasar Akuntansi
+1456,Siswa457,TGS03,54,40,93,1929,10,12,Klasifikasi Akun
+1199,Siswa200,TGS05,40,59,46,2197,9,17,Buku Besar
+1407,Siswa408,TGS08,78,40,25,3091,9,25,Laporan Keuangan
+1388,Siswa389,TGS03,7,28,43,2150,9,5,Klasifikasi Akun
+1063,Siswa064,TGS04,33,87,72,2202,1,28,Jurnal Umum
+1033,Siswa034,TGS01,90,93,39,3827,2,26,Persamaan Dasar Akuntansi
+1138,Siswa139,TGS06,22,65,68,2597,9,22,Neraca Saldo
+1266,Siswa267,TGS07,84,16,27,3034,8,29,Penyesuaian (AJP)
+1023,Siswa024,TGS05,13,82,91,2494,3,16,Buku Besar
+1178,Siswa179,TGS02,17,62,42,1980,9,22,Bukti Transaksi
+1308,Siswa309,TGS02,58,89,77,3358,5,10,Bukti Transaksi
+1287,Siswa288,TGS07,71,10,46,2810,3,4,Penyesuaian (AJP)
+1085,Siswa086,TGS06,88,40,52,4245,2,14,Neraca Saldo
+1428,Siswa429,TGS08,86,20,2,3770,1,30,Laporan Keuangan
+1374,Siswa375,TGS03,9,55,78,4445,7,13,Klasifikasi Akun
+1351,Siswa352,TGS07,44,24,5,2278,1,26,Penyesuaian (AJP)
+1012,Siswa013,TGS06,47,49,51,4220,1,27,Neraca Saldo
+1182,Siswa183,TGS03,73,90,54,1976,9,17,Klasifikasi Akun
+1159,Siswa160,TGS05,55,37,68,2852,3,20,Buku Besar
+1169,Siswa170,TGS03,98,61,45,2629,2,3,Klasifikasi Akun
+1418,Siswa419,TGS03,29,30,15,2588,7,26,Klasifikasi Akun
+1362,Siswa363,TGS03,73,2,94,3074,2,17,Klasifikasi Akun
+1102,Siswa103,TGS08,51,78,76,2835,7,15,Laporan Keuangan
+1006,Siswa007,TGS01,21,39,69,1897,2,17,Persamaan Dasar Akuntansi
+1178,Siswa179,TGS06,35,76,75,3549,6,23,Neraca Saldo
+1170,Siswa171,TGS07,53,0,14,3330,8,26,Penyesuaian (AJP)
+1423,Siswa424,TGS04,7,42,54,4015,3,5,Jurnal Umum
+1106,Siswa107,TGS07,100,6,97,3401,3,14,Penyesuaian (AJP)
+1410,Siswa411,TGS03,17,0,83,2559,4,18,Klasifikasi Akun
+1490,Siswa491,TGS01,80,7,12,1931,7,17,Persamaan Dasar Akuntansi
+1117,Siswa118,TGS02,28,81,55,3160,8,16,Bukti Transaksi
+1451,Siswa452,TGS08,26,80,3,3084,1,20,Laporan Keuangan
+1013,Siswa014,TGS07,13,53,1,4250,9,7,Penyesuaian (AJP)
+1029,Siswa030,TGS04,83,37,28,3826,8,12,Jurnal Umum
+1053,Siswa054,TGS07,8,62,13,3684,9,11,Penyesuaian (AJP)
+1066,Siswa067,TGS07,98,14,54,2629,9,16,Penyesuaian (AJP)
+1371,Siswa372,TGS03,13,41,53,3576,3,11,Klasifikasi Akun
+1468,Siswa469,TGS04,95,59,23,3275,2,10,Jurnal Umum
+1229,Siswa230,TGS06,41,25,85,4288,6,29,Neraca Saldo
+1236,Siswa237,TGS01,38,85,49,2652,7,16,Persamaan Dasar Akuntansi
+1209,Siswa210,TGS07,1,55,23,3122,2,28,Penyesuaian (AJP)
+1078,Siswa079,TGS01,70,64,20,2274,2,30,Persamaan Dasar Akuntansi
+1421,Siswa422,TGS04,81,86,75,2599,5,24,Jurnal Umum
+1277,Siswa278,TGS02,7,59,23,2729,4,18,Bukti Transaksi
+1214,Siswa215,TGS06,88,72,90,3566,5,26,Neraca Saldo
+1120,Siswa121,TGS03,68,41,10,1843,1,28,Klasifikasi Akun
+1165,Siswa166,TGS05,3,39,35,3799,4,8,Buku Besar
+1028,Siswa029,TGS05,43,10,62,3018,7,16,Buku Besar
+1422,Siswa423,TGS03,45,53,64,4165,9,10,Klasifikasi Akun
+1483,Siswa484,TGS08,77,48,42,3065,7,30,Laporan Keuangan
+1316,Siswa317,TGS07,9,68,79,2572,2,8,Penyesuaian (AJP)
+1354,Siswa355,TGS03,29,50,65,4095,7,14,Klasifikasi Akun
+1280,Siswa281,TGS03,72,6,21,2705,2,13,Klasifikasi Akun
+1348,Siswa349,TGS05,7,1,17,4090,9,26,Buku Besar
+1088,Siswa089,TGS06,28,59,37,2395,6,3,Neraca Saldo
+1471,Siswa472,TGS08,49,64,58,4237,6,25,Laporan Keuangan
+1296,Siswa297,TGS06,53,28,91,4129,3,11,Neraca Saldo
+1191,Siswa192,TGS03,47,90,19,2396,7,26,Klasifikasi Akun
+1297,Siswa298,TGS08,58,33,61,1951,6,27,Laporan Keuangan
+1479,Siswa480,TGS04,76,31,68,4001,1,30,Jurnal Umum
+1129,Siswa130,TGS07,6,69,26,3699,3,26,Penyesuaian (AJP)
+1193,Siswa194,TGS03,33,20,91,3507,3,23,Klasifikasi Akun
+1126,Siswa127,TGS06,46,49,79,1965,10,6,Neraca Saldo
+1312,Siswa313,TGS02,40,78,28,2412,8,24,Bukti Transaksi
+1008,Siswa009,TGS01,40,82,94,2114,10,11,Persamaan Dasar Akuntansi
+1477,Siswa478,TGS03,81,3,63,4225,2,11,Klasifikasi Akun
+1365,Siswa366,TGS08,38,61,29,3636,9,19,Laporan Keuangan
+1280,Siswa281,TGS02,21,88,51,4287,1,11,Bukti Transaksi
+1419,Siswa420,TGS05,72,47,16,3164,10,22,Buku Besar
+1115,Siswa116,TGS04,72,0,29,4273,5,9,Jurnal Umum
+1305,Siswa306,TGS08,15,18,69,3956,7,14,Laporan Keuangan
+1440,Siswa441,TGS04,15,78,18,4142,4,14,Jurnal Umum
+1373,Siswa374,TGS05,8,56,54,2283,4,26,Buku Besar
+1197,Siswa198,TGS02,35,71,36,3289,5,17,Bukti Transaksi
+1264,Siswa265,TGS08,88,44,71,2020,7,6,Laporan Keuangan
+1238,Siswa239,TGS01,81,56,39,4445,1,19,Persamaan Dasar Akuntansi
+1436,Siswa437,TGS07,48,88,71,3152,5,8,Penyesuaian (AJP)
+1218,Siswa219,TGS06,61,12,56,2668,5,24,Neraca Saldo
+1034,Siswa035,TGS07,71,58,78,1891,10,1,Penyesuaian (AJP)
+1195,Siswa196,TGS03,49,47,66,4185,6,7,Klasifikasi Akun
+1417,Siswa418,TGS05,31,65,87,2523,9,14,Buku Besar
+1109,Siswa110,TGS03,92,27,68,2318,4,27,Klasifikasi Akun
+1184,Siswa185,TGS07,46,58,74,2321,2,26,Penyesuaian (AJP)
+1401,Siswa402,TGS02,49,10,49,3942,7,26,Bukti Transaksi
+1160,Siswa161,TGS06,44,89,86,3748,3,3,Neraca Saldo
+1058,Siswa059,TGS07,21,67,27,2392,10,1,Penyesuaian (AJP)
+1269,Siswa270,TGS08,56,16,47,2284,5,11,Laporan Keuangan
+1494,Siswa495,TGS06,81,43,11,3618,1,24,Neraca Saldo
+1119,Siswa120,TGS08,0,49,67,3109,2,24,Laporan Keuangan
+1044,Siswa045,TGS08,10,14,36,3564,3,3,Laporan Keuangan
+1402,Siswa403,TGS03,54,22,6,3539,4,11,Klasifikasi Akun
+1029,Siswa030,TGS07,31,57,67,3437,9,26,Penyesuaian (AJP)
+1011,Siswa012,TGS05,53,48,26,2484,3,25,Buku Besar
+1392,Siswa393,TGS01,70,67,40,2470,7,28,Persamaan Dasar Akuntansi
+1396,Siswa397,TGS08,24,44,69,4462,9,6,Laporan Keuangan
+1025,Siswa026,TGS01,54,44,93,3508,10,6,Persamaan Dasar Akuntansi
+1351,Siswa352,TGS04,19,5,24,3081,4,5,Jurnal Umum
+1232,Siswa233,TGS04,26,33,95,3021,7,7,Jurnal Umum
+1408,Siswa409,TGS04,44,47,39,2981,7,12,Jurnal Umum
+1422,Siswa423,TGS02,25,52,21,2832,4,18,Bukti Transaksi
+1486,Siswa487,TGS06,90,53,36,2012,5,25,Neraca Saldo
+1169,Siswa170,TGS06,73,77,69,2786,8,9,Neraca Saldo
+1309,Siswa310,TGS01,90,85,63,4442,5,25,Persamaan Dasar Akuntansi
+1130,Siswa131,TGS02,56,57,75,4481,6,25,Bukti Transaksi
+1252,Siswa253,TGS05,49,17,87,4340,4,22,Buku Besar
+1418,Siswa419,TGS03,14,8,76,3196,8,14,Klasifikasi Akun
+1031,Siswa032,TGS07,34,63,41,3981,4,30,Penyesuaian (AJP)
+1098,Siswa099,TGS06,63,96,99,3937,10,25,Neraca Saldo
+1096,Siswa097,TGS05,12,94,10,3702,4,11,Buku Besar
+1416,Siswa417,TGS01,47,67,58,1987,4,2,Persamaan Dasar Akuntansi
+1166,Siswa167,TGS01,62,73,26,2242,2,7,Persamaan Dasar Akuntansi
+1175,Siswa176,TGS01,74,92,37,4220,6,15,Persamaan Dasar Akuntansi
+1330,Siswa331,TGS07,36,87,60,2877,9,11,Penyesuaian (AJP)
+1253,Siswa254,TGS05,9,29,10,1801,6,2,Buku Besar
+1385,Siswa386,TGS03,47,44,30,2201,5,24,Klasifikasi Akun
+1210,Siswa211,TGS07,100,73,53,1910,5,3,Penyesuaian (AJP)
+1327,Siswa328,TGS07,93,4,100,2784,9,17,Penyesuaian (AJP)
+1227,Siswa228,TGS01,13,45,65,4292,1,18,Persamaan Dasar Akuntansi
+1202,Siswa203,TGS07,74,78,5,2688,8,12,Penyesuaian (AJP)
+1156,Siswa157,TGS02,29,6,21,3597,4,30,Bukti Transaksi
+1111,Siswa112,TGS08,64,99,43,4478,9,8,Laporan Keuangan
+1167,Siswa168,TGS08,19,34,79,2527,3,8,Laporan Keuangan
+1439,Siswa440,TGS05,11,85,36,3521,7,18,Buku Besar
+1077,Siswa078,TGS01,32,97,97,3368,2,9,Persamaan Dasar Akuntansi
+1141,Siswa142,TGS02,58,95,11,3023,6,29,Bukti Transaksi
+1499,Siswa500,TGS02,32,83,18,2955,10,0,Bukti Transaksi
+1452,Siswa453,TGS06,55,0,70,3221,1,28,Neraca Saldo
+1158,Siswa159,TGS08,64,84,38,4358,10,9,Laporan Keuangan
+1426,Siswa427,TGS01,76,75,18,3977,7,15,Persamaan Dasar Akuntansi
+1492,Siswa493,TGS03,3,61,17,4276,6,5,Klasifikasi Akun
+1229,Siswa230,TGS02,24,13,3,4227,8,4,Bukti Transaksi
+1112,Siswa113,TGS02,64,33,15,4186,5,13,Bukti Transaksi
+1295,Siswa296,TGS01,30,44,30,3273,7,3,Persamaan Dasar Akuntansi
+1451,Siswa452,TGS02,90,79,73,2000,7,6,Bukti Transaksi
+1280,Siswa281,TGS01,52,49,38,3435,5,30,Persamaan Dasar Akuntansi
+1292,Siswa293,TGS02,84,62,9,2627,2,5,Bukti Transaksi
+1427,Siswa428,TGS05,30,15,96,4370,3,16,Buku Besar
+1324,Siswa325,TGS01,85,39,73,1997,1,20,Persamaan Dasar Akuntansi
+1175,Siswa176,TGS06,95,96,97,2162,2,15,Neraca Saldo
+1324,Siswa325,TGS06,17,58,56,2635,5,24,Neraca Saldo
+1113,Siswa114,TGS01,57,45,62,2520,6,19,Persamaan Dasar Akuntansi
+1185,Siswa186,TGS05,100,60,2,3433,10,0,Buku Besar
+1415,Siswa416,TGS04,62,91,47,3748,2,12,Jurnal Umum
+1256,Siswa257,TGS05,42,84,58,2269,2,7,Buku Besar
+1091,Siswa092,TGS05,17,80,22,2097,1,23,Buku Besar
+1087,Siswa088,TGS03,80,55,25,2439,6,28,Klasifikasi Akun
+1335,Siswa336,TGS02,38,73,83,3294,9,9,Bukti Transaksi
+1179,Siswa180,TGS07,45,84,67,1929,4,10,Penyesuaian (AJP)
+1142,Siswa143,TGS03,48,61,86,3103,8,2,Klasifikasi Akun
+1380,Siswa381,TGS08,63,95,8,4456,3,1,Laporan Keuangan
+1384,Siswa385,TGS07,54,11,34,1967,7,2,Penyesuaian (AJP)
+1369,Siswa370,TGS04,19,11,62,2536,10,21,Jurnal Umum
+1175,Siswa176,TGS01,70,14,97,4416,8,7,Persamaan Dasar Akuntansi
+1043,Siswa044,TGS01,71,19,55,4378,6,15,Persamaan Dasar Akuntansi
+1036,Siswa037,TGS02,69,18,84,2694,7,15,Bukti Transaksi
+1120,Siswa121,TGS05,69,50,8,2723,10,28,Buku Besar
+1014,Siswa015,TGS03,82,19,5,3062,8,21,Klasifikasi Akun
+1409,Siswa410,TGS05,25,17,24,2220,1,14,Buku Besar
+1402,Siswa403,TGS07,96,39,71,2117,7,13,Penyesuaian (AJP)
+1293,Siswa294,TGS04,88,46,18,3704,10,3,Jurnal Umum
+1057,Siswa058,TGS07,11,52,15,4038,1,12,Penyesuaian (AJP)
+1364,Siswa365,TGS03,95,90,26,3404,6,7,Klasifikasi Akun
+1237,Siswa238,TGS06,19,32,13,2764,9,13,Neraca Saldo
+1488,Siswa489,TGS03,56,43,71,2943,9,4,Klasifikasi Akun
+1250,Siswa251,TGS01,34,18,58,3989,8,15,Persamaan Dasar Akuntansi
+1118,Siswa119,TGS01,75,80,81,2461,10,2,Persamaan Dasar Akuntansi
+1057,Siswa058,TGS08,84,41,33,2797,4,10,Laporan Keuangan
+1317,Siswa318,TGS01,67,26,56,2060,8,30,Persamaan Dasar Akuntansi
+1318,Siswa319,TGS03,49,63,6,3133,6,29,Klasifikasi Akun
+1111,Siswa112,TGS08,77,88,44,3614,6,23,Laporan Keuangan
+1184,Siswa185,TGS07,35,23,38,3427,10,10,Penyesuaian (AJP)
+1184,Siswa185,TGS02,79,89,42,4040,8,23,Bukti Transaksi
+1200,Siswa201,TGS08,23,69,40,4341,5,24,Laporan Keuangan
+1447,Siswa448,TGS07,59,18,88,4036,9,2,Penyesuaian (AJP)
+1263,Siswa264,TGS03,68,76,13,1866,8,3,Klasifikasi Akun
+1363,Siswa364,TGS06,65,37,21,2502,2,0,Neraca Saldo
+1001,Siswa002,TGS03,36,40,81,3532,9,19,Klasifikasi Akun
+1279,Siswa280,TGS02,93,79,15,1950,6,17,Bukti Transaksi
+1326,Siswa327,TGS01,41,1,54,2590,7,20,Persamaan Dasar Akuntansi
+1262,Siswa263,TGS04,77,26,69,3249,8,1,Jurnal Umum
+1425,Siswa426,TGS08,72,87,38,4217,10,3,Laporan Keuangan
+1177,Siswa178,TGS04,13,92,21,3010,5,12,Jurnal Umum
+1460,Siswa461,TGS02,73,50,46,1963,7,9,Bukti Transaksi
+1204,Siswa205,TGS03,21,22,3,3690,3,23,Klasifikasi Akun
+1448,Siswa449,TGS04,89,67,15,3575,3,25,Jurnal Umum
+1016,Siswa017,TGS07,87,7,42,3562,9,11,Penyesuaian (AJP)
+1384,Siswa385,TGS03,74,45,80,1997,2,7,Klasifikasi Akun
+1339,Siswa340,TGS08,7,94,53,3379,9,6,Laporan Keuangan
+1413,Siswa414,TGS07,28,40,45,2224,10,24,Penyesuaian (AJP)
+1311,Siswa312,TGS04,42,37,0,1975,4,25,Jurnal Umum
+1430,Siswa431,TGS03,22,19,68,2910,3,1,Klasifikasi Akun
+1365,Siswa366,TGS03,44,89,83,2610,6,21,Klasifikasi Akun
+1259,Siswa260,TGS01,42,64,76,2046,1,13,Persamaan Dasar Akuntansi
+1385,Siswa386,TGS03,2,23,58,3236,9,4,Klasifikasi Akun
+1417,Siswa418,TGS06,39,52,96,3068,4,29,Neraca Saldo
+1132,Siswa133,TGS03,30,74,34,2857,5,29,Klasifikasi Akun
+1471,Siswa472,TGS03,29,34,96,2648,9,14,Klasifikasi Akun
+1489,Siswa490,TGS08,72,99,57,4187,10,10,Laporan Keuangan
+1265,Siswa266,TGS05,96,45,17,3544,7,28,Buku Besar
+1399,Siswa400,TGS05,57,73,73,3048,2,8,Buku Besar
+1046,Siswa047,TGS03,44,49,59,3906,9,10,Klasifikasi Akun
+1436,Siswa437,TGS04,8,78,71,2315,3,10,Jurnal Umum
+1275,Siswa276,TGS04,31,29,92,3233,9,10,Jurnal Umum
+1163,Siswa164,TGS06,17,35,64,2158,1,19,Neraca Saldo
+1088,Siswa089,TGS03,96,76,19,3156,3,12,Klasifikasi Akun
+1472,Siswa473,TGS04,53,3,19,3270,8,29,Jurnal Umum
+1044,Siswa045,TGS01,52,30,29,3181,1,8,Persamaan Dasar Akuntansi
+1321,Siswa322,TGS02,94,41,77,3041,6,30,Bukti Transaksi
+1189,Siswa190,TGS02,3,87,43,4097,3,17,Bukti Transaksi
+1024,Siswa025,TGS01,23,55,9,2950,8,7,Persamaan Dasar Akuntansi
+1016,Siswa017,TGS06,43,18,87,4038,3,2,Neraca Saldo
+1470,Siswa471,TGS07,85,67,2,4045,1,19,Penyesuaian (AJP)
+1312,Siswa313,TGS01,73,57,52,2470,5,17,Persamaan Dasar Akuntansi
+1136,Siswa137,TGS08,89,58,0,2624,4,17,Laporan Keuangan
+1375,Siswa376,TGS03,45,20,51,2726,7,27,Klasifikasi Akun
+1127,Siswa128,TGS08,9,70,13,4272,4,7,Laporan Keuangan
+1445,Siswa446,TGS08,78,52,95,4320,4,4,Laporan Keuangan
+1363,Siswa364,TGS04,12,67,32,2792,8,20,Jurnal Umum
+1483,Siswa484,TGS02,96,29,9,1801,4,21,Bukti Transaksi
+1427,Siswa428,TGS05,18,85,62,3081,6,11,Buku Besar
+1418,Siswa419,TGS07,54,18,34,3672,7,13,Penyesuaian (AJP)
+1249,Siswa250,TGS02,26,44,80,1801,9,15,Bukti Transaksi
+1197,Siswa198,TGS04,20,11,59,2959,5,11,Jurnal Umum
+1350,Siswa351,TGS08,89,78,98,1922,6,16,Laporan Keuangan
+1451,Siswa452,TGS04,72,97,19,2595,4,25,Jurnal Umum
+1162,Siswa163,TGS02,36,47,86,3282,8,9,Bukti Transaksi
+1260,Siswa261,TGS08,52,65,42,1863,5,22,Laporan Keuangan
+1138,Siswa139,TGS04,99,88,40,3431,3,11,Jurnal Umum
+1158,Siswa159,TGS02,4,92,12,2723,8,29,Bukti Transaksi
+1344,Siswa345,TGS02,35,96,30,3741,9,1,Bukti Transaksi
+1201,Siswa202,TGS03,19,35,87,4402,7,11,Klasifikasi Akun
+1197,Siswa198,TGS03,94,68,1,4342,2,2,Klasifikasi Akun
+1049,Siswa050,TGS06,58,40,54,3388,7,27,Neraca Saldo
+1103,Siswa104,TGS05,69,79,18,2304,1,10,Buku Besar
+1466,Siswa467,TGS05,82,99,1,4221,7,30,Buku Besar
+1229,Siswa230,TGS05,5,47,85,3957,10,12,Buku Besar
+1118,Siswa119,TGS02,87,82,5,2803,8,28,Bukti Transaksi
+1250,Siswa251,TGS04,55,74,15,4154,2,9,Jurnal Umum
+1182,Siswa183,TGS04,1,65,79,2167,8,20,Jurnal Umum
+1423,Siswa424,TGS03,98,82,12,4281,10,9,Klasifikasi Akun
+1089,Siswa090,TGS05,86,61,78,4366,1,13,Buku Besar
+1262,Siswa263,TGS04,38,10,49,3043,10,27,Jurnal Umum
+1101,Siswa102,TGS05,51,32,45,3507,2,21,Buku Besar
+1096,Siswa097,TGS06,16,52,14,3834,10,27,Neraca Saldo
+1067,Siswa068,TGS04,88,25,30,3058,6,17,Jurnal Umum
+1438,Siswa439,TGS06,26,81,3,2137,9,21,Neraca Saldo
+1191,Siswa192,TGS06,47,56,18,4221,5,13,Neraca Saldo
+1364,Siswa365,TGS05,33,55,98,2275,2,2,Buku Besar
+1481,Siswa482,TGS01,77,99,3,2631,7,4,Persamaan Dasar Akuntansi
+1136,Siswa137,TGS05,86,22,16,1988,10,0,Buku Besar
+1257,Siswa258,TGS01,16,18,49,2112,5,24,Persamaan Dasar Akuntansi
+1270,Siswa271,TGS03,75,86,48,2045,1,23,Klasifikasi Akun
+1324,Siswa325,TGS07,84,70,100,2421,6,21,Penyesuaian (AJP)
+1050,Siswa051,TGS05,92,91,39,3554,1,24,Buku Besar
+1088,Siswa089,TGS07,81,67,8,4439,2,4,Penyesuaian (AJP)
+1425,Siswa426,TGS08,73,61,27,2135,5,0,Laporan Keuangan
+1065,Siswa066,TGS05,17,21,59,2045,6,30,Buku Besar
+1024,Siswa025,TGS04,32,42,84,3197,5,1,Jurnal Umum
+1091,Siswa092,TGS06,88,69,88,2858,2,11,Neraca Saldo
+1461,Siswa462,TGS03,13,29,10,4004,10,30,Klasifikasi Akun
+1377,Siswa378,TGS01,7,97,67,3926,2,18,Persamaan Dasar Akuntansi
+1018,Siswa019,TGS01,10,47,32,4047,8,0,Persamaan Dasar Akuntansi
+1144,Siswa145,TGS08,81,87,62,4158,2,1,Laporan Keuangan
+1492,Siswa493,TGS05,18,68,2,3267,5,6,Buku Besar
+1069,Siswa070,TGS03,68,22,77,2805,8,10,Klasifikasi Akun
+1374,Siswa375,TGS05,90,28,11,3657,9,7,Buku Besar
+1394,Siswa395,TGS07,75,54,90,1904,9,16,Penyesuaian (AJP)
+1154,Siswa155,TGS03,28,68,28,2804,5,7,Klasifikasi Akun
+1348,Siswa349,TGS08,33,83,60,2511,10,18,Laporan Keuangan
+1230,Siswa231,TGS06,64,73,95,3499,7,1,Neraca Saldo
+1192,Siswa193,TGS03,77,97,58,2032,5,11,Klasifikasi Akun
+1062,Siswa063,TGS01,71,42,24,3690,1,23,Persamaan Dasar Akuntansi
+1020,Siswa021,TGS07,88,2,68,3371,7,11,Penyesuaian (AJP)
+1073,Siswa074,TGS07,27,5,96,2056,2,19,Penyesuaian (AJP)
+1261,Siswa262,TGS05,88,45,25,3548,9,2,Buku Besar
+1140,Siswa141,TGS04,56,61,4,4024,6,24,Jurnal Umum
+1454,Siswa455,TGS03,30,14,63,3442,3,27,Klasifikasi Akun
+1262,Siswa263,TGS03,35,48,98,3776,6,9,Klasifikasi Akun
+1214,Siswa215,TGS06,100,46,5,2853,9,25,Neraca Saldo
