@@ -9,6 +9,8 @@ urlpatterns = [
     path('dashboard/', views.index, name='dashboard'),
     path('detail/<str:method_name>/', views.detail_method, name='detail_method'),
     path('export/<str:method_name>/', views.export_results, name='export_results'),
+    path('evaluation/', views.evaluation, name='evaluation'),
+    path('api/cluster-detail/', views.api_cluster_detail),
     # path("preview/", lambda req: render(req, "clustering/data_preview.html")),
     # path("show_aggregate/", show_aggregate),
     # path("show_normalized/", show_normalized),

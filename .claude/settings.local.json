@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sqlite3 \"/d/clustering_django - TA - Copy/db.sqlite3\" \".tables\")",
+      "Bash(python -c \":*)"
+    ]
+  }
+}

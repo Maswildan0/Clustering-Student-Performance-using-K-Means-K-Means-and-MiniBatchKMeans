@@ -16,3 +16,6 @@ python-decouple>=3.8
 
 
 sentence-transformers>=2.2.0
+
+# MySQL connector
+mysqlclient>=2.2.0

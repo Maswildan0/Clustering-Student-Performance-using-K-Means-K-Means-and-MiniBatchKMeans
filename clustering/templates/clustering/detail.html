@@ -389,16 +389,10 @@
                         <div class="metric-label">Dunn Index</div>
                         <div class="metric-value">{{ metrics.dunn|floatformat:4 }}</div>
                     </div>
-                    <!-- <div class="metric-box">
+                    <div class="metric-box">
                         <div class="metric-label">Calinski-Harabasz</div>
                         <div class="metric-value">{{ metrics.calinski_harabasz|floatformat:2 }}</div>
-                    </div> -->
-                    <!-- {% if metrics.inertia %}
-                    <div class="metric-box">
-                        <div class="metric-label">Inertia (WCSS)</div>
-                        <div class="metric-value">{{ metrics.inertia|floatformat:2 }}</div>
                     </div>
-                    {% endif %} -->
                 </div>
                 <div class="metric-explanation">
                     <h3>📖 Pengertian metrik</h3>
@@ -421,28 +415,18 @@
                     <div class="metric-item">
                         <h4>Dunn Index <span class="value">{{ metrics.dunn|floatformat:4 }}</span></h4>
                         <p>
-                            Nilai kecil menunjukkan kluster kurang rapat dan masih saling berdekatan. 
-                            <strong>Nilai besar lebih baik</strong>. ini menunjukan kalau cluster tersebar dengan baik.
+                            Nilai kecil menunjukkan kluster kurang rapat dan masih saling berdekatan.
+                            <strong>Nilai besar lebih baik</strong>. Ini menunjukkan kalau cluster tersebar dengan baik.
                         </p>
                     </div>
-                    
-                    <!-- <div class="metric-item">
+
+                    <div class="metric-item">
                         <h4>Calinski-Harabasz Index <span class="value">{{ metrics.calinski_harabasz|floatformat:2 }}</span></h4>
                         <p>
-                            Ratio of between-cluster dispersion to within-cluster dispersion. 
-                            <strong>Higher is better</strong>. Measures cluster density and separation.
-                        </p>
-                    </div> -->
-                    
-                    <!-- {% if metrics.inertia %}
-                    <div class="metric-item">
-                        <h4>Inertia <span class="value">{{ metrics.inertia|floatformat:2 }}</span></h4>
-                        <p>
-                            Sum of squared distances of samples to their closest cluster center. 
-                            <strong>Lower is better</strong>. Measures cluster compactness.
+                            Mengukur rasio antara sebaran antar-cluster (between-cluster dispersion) dengan sebaran di dalam cluster (within-cluster dispersion).
+                            <strong>Nilai besar lebih baik</strong>. Semakin tinggi nilainya, berarti cluster semakin padat (compact) dan semakin terpisah satu sama lain, menandakan kualitas clustering yang baik.
                         </p>
                     </div>
-                    {% endif %} -->
                 </div>
             </div>
             <div class="card full-width">

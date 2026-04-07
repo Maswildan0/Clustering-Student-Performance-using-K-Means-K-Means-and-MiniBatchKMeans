@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Performa Model Clustering</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        /* Back button */
+        .back-btn {
+            display: inline-block; padding: 10px 20px; background: white;
+            color: #1a3a5c; text-decoration: none; border-radius: 8px;
+            font-weight: 600; font-size: 14px; transition: all 0.3s;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 2px solid #e2e8f0;
+        }
+        .back-btn:hover { background: #1a3a5c; color: white; border-color: #1a3a5c; }
+
+        /* Header */
+        header {
+            background: white; padding: 30px; border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px;
+            border-top: 4px solid #1a3a5c;
+        }
+        .header-title {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+        }
+        .header-title h1 { color: #1a3a5c; font-size: 26px; font-weight: 700; }
+        .header-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .header-stats span {
+            background: #edf2f7; padding: 8px 15px; border-radius: 5px;
+            font-size: 13px; color: #2d3748;
+        }
+
+        /* Controls */
+        .controls {
+            background: white; padding: 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .controls-content {
+            display: flex; align-items: center; gap: 15px; flex-wrap: wrap;
+        }
+        .controls label { font-weight: 600; color: #2d3748; font-size: 14px; }
+        .controls input {
+            padding: 8px 12px; border: 2px solid #cbd5e0; border-radius: 5px;
+            font-size: 14px; width: 100px; transition: border-color 0.3s;
+        }
+        .controls input:focus { outline: none; border-color: #2c5282; }
+        .controls button {
+            background: #1a3a5c; color: white; border: none; padding: 8px 20px;
+            border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 14px;
+            transition: background 0.3s;
+        }
+        .controls button:hover { background: #2c5282; }
+
+        /* Winner card */
+        .winner-card {
+            background: #1a3a5c;
+            color: white; padding: 30px; border-radius: 10px;
+            margin-bottom: 20px; text-align: center;
+            box-shadow: 0 4px 15px rgba(26,58,92,0.3);
+        }
+        .winner-card h2 { font-size: 14px; margin-bottom: 6px; opacity: 0.8; text-transform: uppercase; letter-spacing: 1.5px; }
+        .winner-card .winner-name { font-size: 42px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+        .winner-card p { font-size: 13px; opacity: 0.75; }
+
+        /* Info card */
+        .info-card {
+            background: white; border-left: 4px solid #1a3a5c; padding: 20px;
+            border-radius: 8px; margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .info-card-title { color: #1a3a5c; font-weight: 700; margin-bottom: 8px; font-size: 15px; }
+        .info-card p { color: #4a5568; line-height: 1.8; font-size: 13px; }
+        .info-card code {
+            background: #edf2f7; padding: 2px 6px; border-radius: 3px;
+            font-size: 12px; color: #2c5282;
+        }
+
+        /* Table wrapper */
+        .table-wrapper {
+            background: white; border-radius: 10px; padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        .table-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 15px;
+        }
+        .table-header h2 { color: #1a3a5c; font-size: 18px; font-weight: 700; }
+
+        /* Toggle button */
+        .toggle-btn {
+            padding: 8px 18px; background: #edf2f7; border: 2px solid #cbd5e0;
+            border-radius: 5px; cursor: pointer; font-size: 13px;
+            font-weight: 600; color: #4a5568; transition: all 0.3s;
+        }
+        .toggle-btn:hover, .toggle-btn.active { background: #1a3a5c; color: white; border-color: #1a3a5c; }
+
+        /* Main table */
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        thead th {
+            background: #1a3a5c;
+            color: white; padding: 14px 12px; text-align: center;
+            font-weight: 600; font-size: 12px; text-transform: uppercase;
+            letter-spacing: 0.5px; white-space: nowrap;
+        }
+        thead th:first-child { border-radius: 8px 0 0 0; }
+        thead th:last-child { border-radius: 0 8px 0 0; }
+        tbody td {
+            padding: 14px 12px; text-align: center; border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+        }
+        tbody tr { transition: background 0.2s; }
+        tbody tr:hover { background: #f7fafc; }
+
+        /* Winner row */
+        tbody tr.winner-row {
+            background: #ebf8ff;
+        }
+        tbody tr.winner-row td { color: #1a3a5c; font-weight: 700; }
+        tbody tr.winner-row:hover { background: #bee3f8; }
+
+        /* Method name cell */
+        .method-cell { text-align: left !important; padding-left: 18px !important; }
+        .method-name { font-weight: 700; font-size: 14px; display: block; color: #1a3a5c; }
+        .method-desc { font-size: 11px; color: #a0aec0; font-weight: 400; }
+        .winner-row .method-desc { color: #4299e1; }
+
+        /* Metric direction label */
+        .metric-dir { font-size: 9px; font-weight: normal; display: block; margin-top: 2px; }
+        .metric-dir.up { color: #9ae6b4; }
+        .metric-dir.down { color: #feb2b2; }
+
+        /* Rank badge */
+        .rank-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border-radius: 50%;
+            font-weight: 800; font-size: 14px;
+        }
+        .rank-1 {
+            background: #1a3a5c; color: white;
+            box-shadow: 0 2px 8px rgba(26,58,92,0.4);
+        }
+        .rank-2 { background: #e2e8f0; color: #4a5568; }
+        .rank-3 { background: #f7fafc; color: #a0aec0; border: 2px solid #e2e8f0; }
+
+        /* Score bar */
+        .score-cell { min-width: 160px; }
+        .score-bar-wrap { display: flex; align-items: center; gap: 8px; justify-content: center; }
+        .score-value { font-weight: 700; font-size: 15px; min-width: 50px; color: #1a3a5c; }
+        .score-bar { width: 80px; height: 10px; background: #edf2f7; border-radius: 5px; overflow: hidden; }
+        .score-fill {
+            height: 100%; border-radius: 5px; transition: width 0.8s ease;
+            background: #a0aec0;
+        }
+        .score-fill.best { background: #1a3a5c; }
+
+        /* Hidden columns */
+        .norm-col { display: none; }
+        .norm-col.show { display: table-cell; }
+
+        /* Detail table */
+        .detail-table { margin-top: 10px; }
+        .detail-table thead th {
+            background: #2d3748;
+            font-size: 11px; padding: 10px 8px;
+        }
+        .detail-table tbody td { padding: 8px; font-size: 12px; }
+        .detail-table .method-kmeans { border-left: 4px solid #e53e3e; }
+        .detail-table .method-kmeans_pp { border-left: 4px solid #3182ce; }
+        .detail-table .method-minibatch { border-left: 4px solid #38a169; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title h1 { font-size: 20px; }
+            .winner-card .winner-name { font-size: 30px; }
+            table { font-size: 11px; }
+            thead th, tbody td { padding: 8px 6px; }
+        }
+
+        .footer { text-align: center; margin-top: 30px; padding: 20px; }
+        .footer p { color: #a0aec0; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <a href="/" class="back-btn">← Kembali ke Dashboard</a>
+
+    <!-- Header -->
+    <header>
+        <div class="header-title">
+            <h1>Evaluasi Performa Model Clustering</h1>
+        </div>
+        <div class="header-stats">
+            <span><strong>Jumlah Cluster (K):</strong> {{ n_clusters }}</span>
+            <span><strong>Pengulangan:</strong> {{ n_repeats }}× per metode</span>
+            <span><strong>Data Dianalisis:</strong> {{ n_students }} dari {{ total_available }} siswa</span>
+            <span><strong>Metode Terbaik:</strong> {{ best_method_display }}</span>
+        </div>
+    </header>
+
+    <!-- Controls: jumlah siswa -->
+    <div class="controls">
+        <form method="GET" action="">
+            <div class="controls-content">
+                <span style="font-size: 22px;">👥</span>
+                <label for="n_students">Jumlah Siswa:</label>
+                <input type="number" id="n_students" name="n_students"
+                       value="{{ n_students }}" min="10" max="{{ total_available }}" />
+                <span style="font-size:13px; color:#a0aec0;">/ {{ total_available }}</span>
+                <button type="submit">Jalankan Evaluasi</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Winner announcement -->
+    <div class="winner-card">
+        <h2>Metode Clustering Terbaik</h2>
+        <div class="winner-name">{{ best_method_display }}</div>
+        <p>Berdasarkan rata-rata 4 metrik evaluasi dari {{ n_repeats }} kali percobaan dengan K={{ n_clusters }} pada {{ n_students }} siswa, dinormalisasi menggunakan Min-Max Scoring</p>
+    </div>
+
+    <!-- Explanation -->
+    <div class="info-card">
+        <div class="info-card-title">Cara Kerja Evaluasi</div>
+        <p>
+            Ketiga metode clustering (<strong>K-Means, K-Means++, MiniBatch K-Means</strong>) dijalankan masing-masing
+            <strong>{{ n_repeats }} kali</strong> dengan jumlah cluster K={{ n_clusters }}.
+            Setiap percobaan menghasilkan 4 metrik evaluasi:<br><br>
+            <strong>Silhouette Score</strong> — seberapa mirip data dengan cluster-nya vs cluster lain (↑ lebih baik).<br>
+            <strong>Dunn Index</strong> — rasio jarak antar-cluster terhadap jarak intra-cluster (↑ lebih baik).<br>
+            <strong>Davies-Bouldin Index</strong> — tingkat overlap antar cluster (↓ lebih baik).<br>
+            <strong>Calinski-Harabasz Index</strong> — rasio dispersi antar vs intra cluster (↑ lebih baik).<br><br>
+            Keempat metrik dari {{ n_repeats }} percobaan <strong>dirata-ratakan</strong>, lalu dilakukan
+            <strong>normalisasi Min-Max</strong> ke [0,1] dan dihitung <strong>Skor Akhir</strong>
+            (bobot merata 25% per metrik). Baris biru = <strong>metode terbaik</strong>.
+        </p>
+    </div>
+
+    <!-- ======================= MAIN TABLE ======================= -->
+    <div class="table-wrapper">
+        <div class="table-header">
+            <h2>Perbandingan 3 Metode (Rata-rata {{ n_repeats }}× Percobaan)</h2>
+            <button class="toggle-btn" id="normToggle" onclick="toggleNorm()">Tampilkan Skor Normalisasi</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="2">Rank</th>
+                    <th rowspan="2" style="text-align:left; padding-left:18px;">Metode</th>
+                    <th colspan="4">Rata-rata Metrik ({{ n_repeats }}× percobaan)</th>
+                    <th colspan="4" class="norm-col">Skor Normalisasi [0-1]</th>
+                    <th rowspan="2">Skor Akhir</th>
+                </tr>
+                <tr>
+                    <th>Silhouette <span class="metric-dir up">↑ higher</span></th>
+                    <th>Dunn Index <span class="metric-dir up">↑ higher</span></th>
+                    <th>Davies-Bouldin <span class="metric-dir down">↓ lower</span></th>
+                    <th>Calinski-Harabasz <span class="metric-dir up">↑ higher</span></th>
+                    <th class="norm-col">Silhouette</th>
+                    <th class="norm-col">Dunn</th>
+                    <th class="norm-col">D-B (inv)</th>
+                    <th class="norm-col">C-H</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in evaluation_data %}
+                <tr class="{% if row.rank == 1 %}winner-row{% endif %}">
+                    <td>
+                        <span class="rank-badge {% if row.rank == 1 %}rank-1{% elif row.rank == 2 %}rank-2{% elif row.rank == 3 %}rank-3{% endif %}">
+                            {{ row.rank }}
+                        </span>
+                    </td>
+                    <td class="method-cell">
+                        <span class="method-name">{{ row.method_display }}</span>
+                        <span class="method-desc">{{ row.description }}</span>
+                    </td>
+                    <td>{{ row.silhouette }}</td>
+                    <td>{{ row.dunn }}</td>
+                    <td>{{ row.davies_bouldin }}</td>
+                    <td>{{ row.calinski_harabasz }}</td>
+                    <td class="norm-col">{{ row.norm_silhouette }}</td>
+                    <td class="norm-col">{{ row.norm_dunn }}</td>
+                    <td class="norm-col">{{ row.norm_davies_bouldin }}</td>
+                    <td class="norm-col">{{ row.norm_calinski_harabasz }}</td>
+                    <td class="score-cell">
+                        <div class="score-bar-wrap">
+                            <span class="score-value">{{ row.final_score }}</span>
+                            <div class="score-bar">
+                                <div class="score-fill {% if row.rank == 1 %}best{% endif %}"
+                                     style="width: {{ row.score_pct }}%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ======================= DETAIL TABLE ======================= -->
+    <div class="table-wrapper">
+        <div class="table-header">
+            <h2>Detail Seluruh Percobaan (3 Metode × {{ n_repeats }} Kali)</h2>
+            <button class="toggle-btn" id="detailToggle" onclick="toggleDetail()">Tampilkan Detail</button>
+        </div>
+
+        <div id="detailSection" style="display: none;">
+            <table class="detail-table">
+                <thead>
+                    <tr>
+                        <th>Metode</th>
+                        <th>Percobaan Ke-</th>
+                        <th>Silhouette</th>
+                        <th>Dunn Index</th>
+                        <th>Davies-Bouldin</th>
+                        <th>Calinski-Harabasz</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in detail_data %}
+                    <tr>
+                        <td class="{% if row.method == 'kmeans' %}method-kmeans{% elif row.method == 'kmeans_++' %}method-kmeans_pp{% else %}method-minibatch{% endif %}"
+                            style="text-align:left; padding-left:14px; font-weight:600;">
+                            {{ row.method_display }}
+                        </td>
+                        <td>{{ row.run }}</td>
+                        <td>{{ row.silhouette }}</td>
+                        <td>{{ row.dunn }}</td>
+                        <td>{{ row.davies_bouldin }}</td>
+                        <td>{{ row.calinski_harabasz }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Scoring methodology -->
+    <div class="info-card">
+        <div class="info-card-title">Detail Metodologi Scoring</div>
+        <p>
+            <strong>1. Pengulangan 10×:</strong>
+            Setiap metode dijalankan 10 kali dengan inisialisasi acak (<code>random_state=None</code>)
+            untuk menghindari bias dari satu kali percobaan. Hasilnya dirata-ratakan.<br><br>
+
+            <strong>2. Normalisasi Min-Max:</strong>
+            Dari 3 nilai rata-rata (satu per metode), setiap metrik dinormalisasi:
+            <code>norm = (nilai - min) / (max - min)</code>.
+            Untuk Davies-Bouldin (lower is better): <code>norm = 1 - ((nilai - min) / (max - min))</code>.<br><br>
+
+            <strong>3. Skor Akhir:</strong>
+            <code>Skor = 0.25 × Silhouette + 0.25 × Dunn + 0.25 × (1-DB) + 0.25 × CH</code>.
+            Bobot merata 25% agar tidak ada bias terhadap metrik tertentu. Rentang skor: 0.0 – 1.0.<br><br>
+
+            <strong>4. Penentuan Pemenang:</strong>
+            Metode dengan Skor Akhir tertinggi dinyatakan sebagai metode clustering terbaik untuk dataset ini.
+        </p>
+    </div>
+
+    <div class="footer">
+        <p>Clustering Analysis System — Evaluasi Performa Model</p>
+    </div>
+</div>
+
+<script>
+    function toggleNorm() {
+        const cols = document.querySelectorAll('.norm-col');
+        const btn = document.getElementById('normToggle');
+        const visible = cols[0].classList.contains('show');
+        cols.forEach(c => c.classList.toggle('show', !visible));
+        btn.textContent = visible ? 'Tampilkan Skor Normalisasi' : 'Sembunyikan Skor Normalisasi';
+        btn.classList.toggle('active', !visible);
+    }
+
+    function toggleDetail() {
+        const section = document.getElementById('detailSection');
+        const btn = document.getElementById('detailToggle');
+        const visible = section.style.display !== 'none';
+        section.style.display = visible ? 'none' : 'block';
+        btn.textContent = visible ? 'Tampilkan Detail' : 'Sembunyikan Detail';
+        btn.classList.toggle('active', !visible);
+    }
+</script>
+</body>
+</html>

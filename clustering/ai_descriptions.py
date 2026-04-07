@@ -116,7 +116,7 @@ Tulis SATU paragraf lengkap (200-250 kata) dalam Bahasa Indonesia formal yang me
 6. Penutup: Kesimpulan singkat tentang karakteristik cluster
 
 ATURAN PENTING:
-- Tulis dalam Bahasa Inggris formal dan baku
+- Tulis dalam Bahasa Indonesia formal dan baku
 - Gunakan kalimat yang bervariasi dan kohesif
 - SATU paragraf utuh tanpa line break
 - TIDAK boleh menggunakan bullet points
