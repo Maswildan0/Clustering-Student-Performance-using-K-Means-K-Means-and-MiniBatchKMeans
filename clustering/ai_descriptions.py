@@ -4,9 +4,7 @@ import google.generativeai as genai
 from django.conf import settings
 
 def convert_seconds_to_time(seconds):
-    """
-    Konversi detik ke format jam:menit:detik yang readable
-    """
+
     hours = int(seconds // 3600)
     minutes = int((seconds % 3600) // 60)
     secs = int(seconds % 60)
@@ -23,9 +21,7 @@ def generate_fallback_description(cluster_id, total_siswa, performa,
                                   avg_linear, avg_incremental, avg_exponential,
                                   avg_time_formatted, avg_frequency,
                                   kelebihan_1, kelebihan_2, kekurangan):
-    """
-    Fallback manual jika AI gagal
-    """
+
     return (
         f"Cluster {cluster_id} terdiri dari {total_siswa} siswa dengan tingkat performa {performa}. "
         f"Secara akademis, kelompok ini menunjukkan rata-rata nilai linear {avg_linear:.0f}, "
@@ -40,11 +36,7 @@ def generate_fallback_description(cluster_id, total_siswa, performa,
 
 
 def generate_cluster_description_ai(cluster_stats, cluster_id, total_siswa):
-    """
-    Menghasilkan deskripsi naratif cluster 100% menggunakan Gemini AI
-    """
-    
-    # Ekstraksi data dari cluster_stats
+
     avg_linear = cluster_stats.get('nilai_linear', 0)
     avg_incremental = cluster_stats.get('nilai_incremental', 0)
     avg_exponential = cluster_stats.get('nilai_exponential', 0)
