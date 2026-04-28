@@ -14,6 +14,12 @@ from pathlib import Path
 from dotenv import load_dotenv
 import os
 
+# Fix OpenBLAS/MKL threading deadlock on Windows
+# Tanpa ini, KMeans dari sklearn bisa hang selamanya
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+os.environ.setdefault('MKL_NUM_THREADS', '1')
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+
 load_dotenv()
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 if not GOOGLE_API_KEY:

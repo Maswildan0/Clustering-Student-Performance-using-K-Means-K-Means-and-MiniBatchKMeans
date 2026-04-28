@@ -347,7 +347,7 @@
                 <span class="badge">Detail Analysis</span>
             </h1>
             <p style="color: #666; margin-top: 10px;">
-                Total Siswa: <strong>{{ total_data }}</strong> | 
+                Data Dianalisis: <strong>{{ n_students }}</strong> dari {{ total_available }} siswa | 
                 Total Clusters: <strong>{{ n_clusters }}</strong>
             </p>
             
@@ -358,11 +358,12 @@
             </div>
             {% endif %}
             
-            <a href="/?n_clusters={{ n_clusters }}" class="back-btn">← Back to Dashboard</a>
+            <a href="/?n_clusters={{ n_clusters }}&n_students={{ n_students }}" class="back-btn">← Back to Dashboard</a>
         </header>
 
         <div class="controls">
             <form method="GET" action="">
+                <input type="hidden" name="n_students" value="{{ n_students }}">
                 <label for="n_clusters">ubah total cluster:</label>
                 <input type="number" id="n_clusters" name="n_clusters" value="{{ n_clusters }}" min="2" max="10">
                 <button type="submit">🔄 Update</button>
@@ -535,7 +536,7 @@
         </div>
 
         <div style="text-align: center; margin-top: 20px;">
-            <a href="/?n_clusters={{ n_clusters }}" class="back-btn">← Back to Dashboard</a>
+            <a href="/?n_clusters={{ n_clusters }}&n_students={{ n_students }}" class="back-btn">← Back to Dashboard</a>
         </div>
     </div>
 </body>

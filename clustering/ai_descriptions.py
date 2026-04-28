@@ -72,11 +72,9 @@ def generate_cluster_description_ai(cluster_stats, cluster_id, total_siswa):
     
     # Kategorisasi performa
     avg_nilai = (avg_linear + avg_incremental + avg_exponential) / 3
-    if avg_nilai >= 90:
-        performa = "sangat tinggi"
-    elif avg_nilai >= 80:
+    if avg_nilai > 85:
         performa = "tinggi"
-    elif avg_nilai >= 70:
+    elif avg_nilai >= 75:
         performa = "sedang"
     else:
         performa = "rendah"
@@ -137,12 +135,12 @@ Mulai menulis SEKARANG:"""
         )
 
         # Generate dengan prompt yang sudah dibuat
-        print(f"🔄 Generating description for Cluster {cluster_id}...")
+        print(f"[INFO] Generating description for Cluster {cluster_id}...")
         response = model.generate_content(prompt)
         
         # Cek apakah ada response
         if not response or not hasattr(response, 'text') or not response.text:
-            print(f"⚠️  Empty response for Cluster {cluster_id}")
+            print(f"[WARN] Empty response for Cluster {cluster_id}")
             print(f"   Response object: {response}")
             if hasattr(response, 'prompt_feedback'):
                 print(f"   Prompt feedback: {response.prompt_feedback}")
@@ -159,12 +157,12 @@ Mulai menulis SEKARANG:"""
         generated_text = response.text.strip()
         
         # Debug print
-        print(f"✓ AI Response for Cluster {cluster_id}: {len(generated_text)} characters")
+        print(f"[OK] AI Response for Cluster {cluster_id}: {len(generated_text)} characters")
         print(f"   First 100 chars: {generated_text[:100]}...")
         
         # Validasi panjang response
         if len(generated_text) < 150:
-            print(f"⚠️  Response too short ({len(generated_text)} chars)")
+            print(f"[WARN] Response too short ({len(generated_text)} chars)")
             print(f"   Full response: {generated_text}")
             print(f"   Using fallback description")
             
@@ -181,7 +179,7 @@ Mulai menulis SEKARANG:"""
         return generated_text
     
     except Exception as e:
-        print(f"✗ AI Generation Error for Cluster {cluster_id}: {e}")
+        print(f"[ERROR] AI Generation Error for Cluster {cluster_id}: {e}")
         print(f"   Error type: {type(e).__name__}")
         import traceback
         traceback.print_exc()
@@ -198,25 +196,16 @@ Mulai menulis SEKARANG:"""
 
 
 def generate_cluster_descriptions_with_ai(cluster_stats_dict, agg_df):
-    """
-    Generate deskripsi untuk semua cluster menggunakan AI
-    
-    Args:
-        cluster_stats_dict: Dictionary dari calculate_cluster_statistics()
-        agg_df: DataFrame agregat siswa
-    
-    Returns:
-        Dictionary {cluster_id: deskripsi_naratif}
-    """
+
     descriptions = {}
     
     print("\n" + "="*70)
-    print("🤖 GENERATING AI DESCRIPTIONS WITH GEMINI 2.5 FLASH")
+    print("GENERATING AI DESCRIPTIONS WITH GEMINI 2.5 FLASH")
     print("="*70)
     
     for cluster_id, stats in cluster_stats_dict.items():
         total_siswa = stats.get('count', 0)
-        print(f"\n📊 Processing Cluster {cluster_id} ({total_siswa} students)...")
+        print(f"\n[INFO] Processing Cluster {cluster_id} ({total_siswa} students)...")
         
         description = generate_cluster_description_ai(stats, cluster_id, total_siswa)
         
@@ -224,12 +213,12 @@ def generate_cluster_descriptions_with_ai(cluster_stats_dict, agg_df):
         descriptions[int(cluster_id)] = description
         
         if description and len(description) > 100:
-            print(f"   ✅ Success! Generated {len(description)} characters")
+            print(f"   [OK] Success! Generated {len(description)} characters")
         else:
-            print(f"   ⚠️  Used fallback description")
+            print(f"   [WARN] Used fallback description")
     
     print("\n" + "="*70)
-    print(f"✓ Completed: {len(descriptions)} cluster descriptions generated")
+    print(f"[DONE] Completed: {len(descriptions)} cluster descriptions generated")
     print("="*70 + "\n")
     
     return descriptions

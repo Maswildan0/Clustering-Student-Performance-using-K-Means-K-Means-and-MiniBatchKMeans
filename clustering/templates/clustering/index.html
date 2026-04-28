@@ -293,7 +293,7 @@
         </form>
       </div>
       <div style="margin-bottom: 20px;">
-        <a href="/evaluation/" class="eval-link">
+        <a href="/evaluation/?n_students={{ n_students }}" class="eval-link">
           📊 Evaluasi Performa: K-Means vs K-Means++ vs MiniBatch (10× percobaan) →
         </a>
       </div>
@@ -350,7 +350,7 @@
           </div>
 
           <a
-            href="/detail/{{ data.method }}/?n_clusters={{ n_clusters }}"
+            href="/detail/{{ data.method }}/?n_clusters={{ n_clusters }}&n_students={{ n_students }}"
             class="view-detail-btn"
           >
             View Detailed Analysis →
