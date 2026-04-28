@@ -622,13 +622,6 @@ def evaluation(request):
 #                 ],
 #             }
 #             for cluster_id in sorted(agg_df['cluster'].unique())
-#         ]
-
-#         return JsonResponse({'method': method_name, 'n_clusters': n_clusters, 'clusters': clusters})
-
-#     except Exception as e:
-#         return JsonResponse({'error': str(e)}, status=500)
-
 @csrf_exempt
 def api_cluster_detail(request):
     if request.method != 'POST':
@@ -636,72 +629,53 @@ def api_cluster_detail(request):
 
     try:
         body = json.loads(request.body)
+        input_data = body.get('data')
+        if not input_data or not isinstance(input_data, list):
+            return JsonResponse({'error': 'Field "data" wajib diisi'}, status=400)
+
+        df = pd.DataFrame(input_data)
         method_name = body.get('method', 'kmeans_++')
         n_clusters = int(body.get('n_clusters', 3))
-        n_students_param = body.get('n_students', None)
 
-        # 1. Load & aggregate data dari database
-        df = load_data()
-        agg_df = aggregate_student_data(df)
-
-        total_available = len(agg_df)
-        if n_students_param and str(n_students_param).isdigit():
-            n_students = max(3, min(int(n_students_param), total_available))
-        else:
-            n_students = min(DEFAULT_N_STUDENTS, total_available) if DEFAULT_N_STUDENTS else total_available
-        agg_df = agg_df.sample(n=n_students, random_state=42).reset_index(drop=True)
-
-        # 2. Normalisasi fitur
-        normalized_df, scaler, feature_cols = normalize_features(agg_df, exclude_transactions=True)
+        normalized_df, scaler, feature_cols = normalize_features(df, exclude_transactions=True)
         X = normalized_df[feature_cols].values
 
-        # 3. Pilih model clustering
         if method_name == 'kmeans':
             model = KMeans(n_clusters=n_clusters, init='random', n_init=10, random_state=42)
         elif method_name == 'kmeans_++':
             model = KMeans(n_clusters=n_clusters, init='k-means++', n_init=10, random_state=42)
-        elif method_name == 'minibatchkmeans':
-            model = MiniBatchKMeans(n_clusters=n_clusters, batch_size=64, n_init=3, random_state=42)
         else:
-            return JsonResponse({'error': f'Unknown method: {method_name}'}, status=400)
+            model = MiniBatchKMeans(n_clusters=n_clusters, batch_size=64, n_init=3, random_state=42)
 
-        # 4. Fit & Predict
         labels = model.fit_predict(X)
-        agg_df['cluster'] = labels
+        df['cluster'] = labels
 
-        # 5. Hitung statistik & deskripsi AI
-        cluster_stats = calculate_cluster_statistics(agg_df, labels, feature_cols)
-        cluster_descriptions = generate_cluster_descriptions_with_ai(cluster_stats, agg_df)
+        cluster_stats = calculate_cluster_statistics(df, labels, feature_cols)
+        cluster_descriptions = generate_cluster_descriptions_with_ai(cluster_stats, df)
 
-        # 6. Susun response JSON
         clusters = [
             {
                 'cluster_id': int(cluster_id),
-                'description': cluster_descriptions.get(int(cluster_id), 'No description'),
-                'count': int((agg_df['cluster'] == cluster_id).sum()),
+                'description': cluster_descriptions.get(cluster_id, 'No description'),
+                'count': int((df['cluster'] == cluster_id).sum()),
                 'students': [
                     {
                         'id_siswa': row['id_siswa'],
                         'nama_siswa': row['nama_siswa'],
-                        'nilai_rata_rata': round(
-                            (row['nilai_linear'] + row['nilai_incremental'] + row['nilai_exponential']) / 3, 2
-                        ),
-                        'waktu_pengerjaan': int(row['waktu_pengerjaan']),
-                        'frekuensi_jawab': int(row['frekuensi_jawab']),
+                        'nilai_rata_rata': round((row['nilai_linear'] + row['nilai_incremental'] + row['nilai_exponential']) / 3, 2),
                     }
-                    for _, row in agg_df[agg_df['cluster'] == cluster_id].iterrows()
+                    for _, row in df[df['cluster'] == cluster_id].iterrows()
                 ],
             }
-            for cluster_id in sorted(agg_df['cluster'].unique())
+            for cluster_id in sorted(df['cluster'].unique())
         ]
 
         return JsonResponse({
-            'status': 'success',
             'method': method_name,
             'n_clusters': n_clusters,
-            'n_students': n_students,
-            'total_available': total_available,
-            'clusters': clusters,
+            'n_students': len(df),
+            'total_available': len(df),
+            'clusters': clusters
         })
 
     except Exception as e:
